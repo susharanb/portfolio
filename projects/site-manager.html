@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>HMI — Site Manager — Garry Kapoor</title>
+<meta name="description" content="HMI Site Manager — stripping the interface down to the act itself, so the operator runs the building they actually have. A UX case study by Garry Kapoor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <a class="brand" href="../index.html"><span class="dot"></span> Garry Kapoor</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#strategy">Strategy</a>
+    <a href="../index.html#process">Process</a>
+    <a href="../index.html#projects" class="active">Projects</a>
+    <a href="../index.html#author">Author</a>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <span class="orb a" data-par="0.2"></span>
+  <span class="orb b" data-par="0.14"></span>
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <a class="back-link" href="../index.html#projects">← Back to Projects</a>
+    <div class="kicker reveal">HMI · Site Manager</div>
+    <h1 class="reveal d1">The site operator walks in at 6am with a list already in their head — and cannot fight the tool for any of it.</h1>
+    <p class="lede reveal d2">AHUs to start, RTUs to schedule, lights to bring on for the floor that opens at 7. <b>Site Manager strips the interface to the act itself</b> — turn it on, turn it off, and configure the page to match the building you actually run, not the building the software was designed for.</p>
+    <div class="hero-shot reveal d3">
+      <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/05/HMI_project_thumbnail.jpg" alt="HMI Site Manager" />
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="meta reveal">
+    <div class="cell"><div class="who">Garry Kapoor</div><div class="role">Senior UX Leader, Connected Buildings</div></div>
+    <div class="cell"><div class="who">Concept &amp; Interaction</div><div class="role">My Contribution</div></div>
+    <div class="cell"><div class="who">HMI · Building Controls</div><div class="role">Domain</div></div>
+    <div class="cell"><div class="who">Site Operator</div><div class="role">Primary Persona</div></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">The Person</div>
+    <h2>6am, and the building opens at 7.</h2>
+    <p>The site operator arrives with a sequence already memorized — which air handlers to start, which rooftop units to schedule, which lights to bring up for the floor that fills in an hour. The work is simple. The tool is not. Every morning, a person who knows exactly what to do has to translate that knowledge into a menu structure designed by someone who has never run a building at dawn.</p>
+    <div class="pull">They cannot fight the tool for any of it. <span class="em">The act has to be the interface.</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">The Weight</div>
+    <h2>The building the software was designed for is not the building they run.</h2>
+    <p>Generic HMIs assume a generic building. But every site is its own machine — its own equipment, its own floors, its own rhythm of when spaces wake up and wind down. When the interface reflects the vendor's idea of a building instead of the operator's real one, every routine task becomes a small act of translation. Multiply that by every morning, every operator, every site, and the cost is enormous — paid in attention that should have gone to the work, not the tool.</p>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">The Approach</div>
+    <h2>Strip the interface down to the act itself.</h2>
+    <p>The design removes everything between the operator and the thing they came to do. Turning equipment on and off is a single, direct gesture — not a path through nested screens. State is unambiguous: what is running, what is scheduled, what is off, readable at a glance from across the room. And the page itself bends to the site, so the operator builds the view around the building they actually have.</p>
+    <div class="findings">
+      <div class="finding"><h4>The act, not the menu</h4><p>Turn it on, turn it off — directly, with no path to remember and nothing to fight.</p></div>
+      <div class="finding"><h4>State at a glance</h4><p>Running, scheduled, or off — legible instantly, even at 6am with the lights still down.</p></div>
+      <div class="finding"><h4>Configure to the real building</h4><p>The operator shapes the page to match their site, not the vendor's idea of one.</p></div>
+      <div class="finding"><h4>Schedules that fit the day</h4><p>Bring a floor on before it opens; wind it down when it empties — on the building's rhythm.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">Design Principles</div>
+    <h2>What the work was held against.</h2>
+    <div class="principles">
+      <div class="principle"><div class="i">01</div><h4>The act is the interface</h4><p>If the operator has to translate intent into navigation, the design has already failed them.</p></div>
+      <div class="principle"><div class="i">02</div><h4>Configurable by the operator</h4><p>The page matches the building you run — because no two sites are the same machine.</p></div>
+      <div class="principle"><div class="i">03</div><h4>Unambiguous state</h4><p>On, off, scheduled — never a guess. Certainty is the floor, not a feature.</p></div>
+      <div class="principle"><div class="i">04</div><h4>Nothing in the way</h4><p>Every element earns its place against the 6am task, or it isn't on the screen.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">Outcome</div>
+    <h2>The tool stopped being the thing the operator fought.</h2>
+    <p>By collapsing the morning routine into direct on/off actions and letting operators configure the page around the building they actually run, Site Manager turned a daily act of translation into a few deliberate gestures. The interface receded — and the operator's own knowledge of the building became the fastest path through it, instead of the thing the software kept getting in the way of.</p>
+  </div>
+
+  <div class="moment reveal">
+    <p class="q">Site Manager doesn't ask the operator to learn the software. <span class="em">It learns the building they already know.</span></p>
+  </div>
+
+  <div class="next reveal">
+    <a href="roi-dashboard.html">
+      <div><div class="lab">Next Project</div><div class="ttl">Web — ROI Dashboard</div></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <a class="brand" href="../index.html"><span class="dot"></span> Garry Kapoor</a>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/garrykapoor/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn</a>
+    <a href="../assets/GarryKapoor_Resume.docx" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      Résumé</a>
+    <a href="mailto:garrykapoor@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Email</a>
+  </div>
+  <span class="muted">© 2026 Garry Kapoor</span>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

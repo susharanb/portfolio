@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Garry Kapoor | Senior UX Leader &amp; Strategist — Enterprise Product Design</title>
+<meta name="description" content="Garry Kapoor — Senior UX Leader & Strategist with 25+ years in enterprise UX, currently UX Leader at Honeywell Connected Enterprise. Case studies in Digital Twin, HMI, dashboards, IoT, and intelligent building design." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070708;
+    --bg-soft:#0e0e11;
+    --panel:#121217;
+    --ink:#f4f3f0;
+    --muted:#9a9aa6;
+    --line:rgba(255,255,255,.08);
+    --accent:#e8703a;       /* warm ember */
+    --accent-2:#ffb169;
+    --glow:rgba(232,112,58,.45);
+    --serif:"Space Grotesk",sans-serif;
+    --sans:"Inter",sans-serif;
+    --maxw:1200px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#0a0a0a}
+
+  /* ---------- custom cursor glow ---------- */
+  .cursor-glow{
+    position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, var(--glow) 0%, transparent 60%);
+    transform:translate(-50%,-50%);pointer-events:none;z-index:1;
+    opacity:.5;transition:opacity .4s ease;mix-blend-mode:screen;filter:blur(10px);
+  }
+
+  /* ---------- progress bar ---------- */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 0 12px var(--glow)}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:90;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(20px,5vw,56px);
+    backdrop-filter:blur(0px);
+    transition:background .4s ease,backdrop-filter .4s ease,padding .4s ease,border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    background:rgba(7,7,8,.72);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:12px clamp(20px,5vw,56px);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);position:relative;z-index:3;
+    font-weight:600;letter-spacing:.5px;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+  .brand .dot{width:30px;height:34px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    -webkit-mask:url(assets/gk-logo.svg) center/contain no-repeat;
+    mask:url(assets/gk-logo.svg) center/contain no-repeat;
+    filter:drop-shadow(0 0 10px var(--glow));transition:transform .5s ease}
+  .brand:hover .dot{transform:translateY(-2px) scale(1.05)}
+  .nav-links{display:flex;gap:4px;align-items:center}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-size:.8rem;letter-spacing:.4px;
+    padding:8px 14px;border-radius:30px;transition:color .25s,background .25s;text-transform:uppercase;font-weight:500;white-space:nowrap;
+  }
+  .nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+  /* hamburger button */
+  .nav-toggle{display:none;position:relative;z-index:3;width:34px;height:34px;background:none;border:0;cursor:pointer;padding:0}
+  .nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{
+    position:absolute;left:6px;width:22px;height:2px;border-radius:2px;background:var(--ink);
+    transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s ease}
+  .nav-toggle span{top:16px}
+  .nav-toggle span::before{content:"";top:-7px;left:0}
+  .nav-toggle span::after{content:"";top:7px;left:0}
+  nav.menu-open .nav-toggle span{background:transparent}
+  nav.menu-open .nav-toggle span::before{transform:translateY(7px) rotate(45deg)}
+  nav.menu-open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:880px){
+    .nav-toggle{display:block}
+    .nav-links{position:fixed;top:0;left:0;z-index:1;width:100vw;height:100vh;height:100dvh;flex-direction:column;
+      justify-content:center;align-items:center;gap:4px;padding:96px 28px 48px;
+      background:#08080a;
+      transform:translateX(100%);opacity:0;visibility:hidden;
+      transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .4s ease,visibility 0s linear .5s}
+    .nav-links.open{transform:translateX(0);opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .4s ease}
+    .nav-links a{font-size:1.5rem;font-weight:600;color:var(--ink);letter-spacing:.02em;text-transform:none;
+      width:100%;max-width:360px;text-align:center;padding:18px 20px;border-radius:0;
+      border-bottom:1px solid var(--line);opacity:0;transform:translateY(14px);
+      transition:color .25s,opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+    .nav-links a:last-child{border-bottom:0}
+    .nav-links a:hover{background:transparent;color:var(--accent-2)}
+    .nav-links.open a{opacity:1;transform:none}
+    .nav-links.open a:nth-child(1){transition-delay:.08s}
+    .nav-links.open a:nth-child(2){transition-delay:.14s}
+    .nav-links.open a:nth-child(3){transition-delay:.20s}
+    .nav-links.open a:nth-child(4){transition-delay:.26s}
+    .nav-links.open a:nth-child(5){transition-delay:.32s}
+  }
+
+  /* ---------- layout ---------- */
+  section{position:relative;z-index:2}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+  .eyebrow{font-family:var(--serif);font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--accent-2);display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;font-weight:600}
+  .eyebrow::before{content:"";width:36px;height:1px;background:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:140px clamp(20px,5vw,40px) 124px;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:-1}
+  .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+  .orb.a{width:480px;height:480px;top:-120px;right:-80px;
+    background:radial-gradient(circle,rgba(232,112,58,.5),transparent 70%)}
+  .orb.b{width:420px;height:420px;bottom:-140px;left:-100px;
+    background:radial-gradient(circle,rgba(120,90,255,.28),transparent 70%)}
+  .grid-lines{position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000,transparent 90%)}
+  .hero h1{font-family:var(--serif);font-weight:600;
+    font-size:clamp(2.1rem,5.6vw,4.4rem);line-height:1.05;letter-spacing:-.02em;max-width:18ch;margin-bottom:30px}
+  .hero h1 .em{color:var(--accent-2)}
+  .hero .sub{font-size:clamp(1rem,1.6vw,1.22rem);color:var(--muted);max-width:60ch;font-weight:300}
+  .hero .sub strong{color:var(--ink);font-weight:500}
+  .hero-cred{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:30px}
+  .hero-cred span{font-size:.82rem;color:#c6c6cf;letter-spacing:.02em;padding-left:14px;
+    border-left:2px solid var(--accent);line-height:1.3}
+  .hero-cred span b{color:var(--ink);font-weight:600}
+  .hero-cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+  .btn{font-family:var(--serif);font-size:.86rem;letter-spacing:.04em;text-decoration:none;
+    padding:14px 28px;border-radius:40px;display:inline-flex;align-items:center;gap:10px;
+    transition:transform .3s,box-shadow .3s,background .3s,color .3s;font-weight:500}
+  .btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#1a0d05;
+    box-shadow:0 10px 30px -8px var(--glow)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px var(--glow)}
+  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:8px}
+  .scroll-hint .bar{width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:drop 1.8s ease-in-out infinite}
+  /* hide the scroll cue when the viewport is too short to clear the hero content */
+  @media(max-height:820px){.scroll-hint{display:none}}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}
+    51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* marquee strip */
+  .strip{border-block:1px solid var(--line);background:var(--bg-soft);overflow:hidden;padding:18px 0}
+  .marquee{display:flex;gap:60px;white-space:nowrap;width:max-content;animation:scroll-x 28s linear infinite}
+  .mq-set{display:contents}
+  .marquee .mq-set span{font-family:var(--serif);font-size:1rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:60px}
+  .marquee .mq-set span::after{content:"◆";color:var(--accent)}
+  @keyframes scroll-x{to{transform:translateX(-50%)}}
+
+  /* ---------- generic section header ---------- */
+  .sec-head{padding:clamp(80px,12vh,140px) 0 40px}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,4vw,3rem);
+    line-height:1.12;letter-spacing:-.02em;max-width:20ch}
+  .sec-head p{color:var(--muted);max-width:60ch;margin-top:20px;font-weight:300;font-size:1.05rem}
+
+  /* ---------- strategy ---------- */
+  #strategy{background:linear-gradient(180deg,var(--bg),var(--bg-soft))}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:30px 0 100px}
+  @media(max-width:860px){.pillars{grid-template-columns:1fr}}
+  .pillar{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 30px;
+    position:relative;overflow:hidden;transition:transform .4s,border-color .4s}
+  .pillar::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;
+    background:linear-gradient(140deg,var(--accent),transparent 40%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+  .pillar:hover{transform:translateY(-6px)}
+  .pillar:hover::before{opacity:1}
+  .pillar .num{font-family:var(--serif);font-size:.8rem;color:var(--accent);letter-spacing:.2em}
+  .pillar h3{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin:14px 0 14px;line-height:1.2}
+  .pillar p{color:var(--muted);font-size:.95rem;font-weight:300}
+  .pillar .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .pillar .tags span{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);
+    border:1px solid var(--line);border-radius:30px;padding:5px 12px}
+
+  /* ---------- executive summary ---------- */
+  #summary{background:var(--bg)}
+  #summary .sec-head{padding-bottom:24px}
+  .summary-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:14px 0 28px}
+  @media(max-width:860px){.summary-facts{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.summary-facts{grid-template-columns:1fr}}
+  .sf{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px;
+    transition:transform .4s,border-color .4s}
+  .sf:hover{transform:translateY(-5px);border-color:rgba(232,112,58,.4)}
+  .sf .k{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1;
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sf .v{color:var(--muted);font-size:.9rem;font-weight:300;margin-top:12px;line-height:1.5}
+  .summary-note{color:var(--ink);font-size:1rem;font-weight:300;max-width:74ch;line-height:1.6;
+    margin-bottom:22px;padding-left:18px;border-left:2px solid var(--accent)}
+  .summary-note b{color:var(--accent-2);font-weight:600}
+  .summary-tags{color:var(--muted);font-size:.92rem;font-weight:300;max-width:72ch;padding-bottom:100px}
+  .summary-tags b{color:#c6c6cf;font-weight:600}
+
+  /* differentiator line in strategy header */
+  .differentiator{font-family:var(--serif);font-weight:500;line-height:1.3;
+    font-size:clamp(1.15rem,2.2vw,1.5rem);margin-top:20px;color:var(--ink)}
+  .differentiator .em{color:var(--accent-2)}
+
+  /* stat counters */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:110px}
+  @media(max-width:680px){.stats{grid-template-columns:1fr}}
+  .stat{text-align:center;padding:30px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.015)}
+  .stat .big{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,5vw,3.4rem);
+    background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .lab{color:var(--muted);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+
+  /* ---------- process ---------- */
+  #process{background:var(--bg-soft)}
+  .steps{padding:20px 0 110px;position:relative}
+  .step{display:grid;grid-template-columns:120px 1fr;gap:40px;padding:42px 0;border-top:1px solid var(--line);align-items:start}
+  .step:last-child{border-bottom:1px solid var(--line)}
+  @media(max-width:680px){.step{grid-template-columns:1fr;gap:14px}}
+  .step .idx{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,6vw,4rem);
+    color:transparent;-webkit-text-stroke:1.4px var(--accent);line-height:1;transition:color .4s,-webkit-text-stroke .4s}
+  .step:hover .idx{color:var(--accent);-webkit-text-stroke:0}
+  .step h3{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin-bottom:6px}
+  .step .role{color:var(--accent-2);font-size:.85rem;letter-spacing:.06em;margin-bottom:14px;font-style:italic}
+  .step p{color:var(--muted);font-weight:300;max-width:65ch}
+  .step p strong{color:var(--ink);font-weight:500}
+
+  /* ---------- projects ---------- */
+  #projects{background:linear-gradient(180deg,var(--bg-soft),var(--bg))}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;padding:30px 0 110px}
+  @media(max-width:820px){.proj-grid{grid-template-columns:1fr}}
+  .card{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);
+    background:var(--panel);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -28px rgba(0,0,0,.9)}
+  .card .media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#15151b}
+  .card .media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.92)}
+  .card:hover .media img{transform:scale(1.07)}
+  .card .media::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 40%,rgba(7,7,8,.85))}
+  .card .badge{position:absolute;top:16px;left:16px;z-index:2;font-family:var(--serif);font-size:.66rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(7,7,8,.55);
+    border:1px solid var(--line);backdrop-filter:blur(6px);padding:7px 13px;border-radius:30px}
+  .card .body{padding:24px 26px 28px}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin-bottom:12px}
+  .card p{color:var(--muted);font-size:.92rem;font-weight:300}
+  .card p b{color:var(--ink);font-weight:500}
+  .card .more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--accent-2);
+    font-family:var(--serif);font-size:.82rem;letter-spacing:.04em}
+  .card .more svg{transition:transform .3s}
+  .card:hover .more svg{transform:translateX(5px)}
+
+  /* ---------- closing ---------- */
+  .closing{padding:clamp(90px,16vh,160px) 0;text-align:center;position:relative;overflow:hidden}
+  .closing .quote{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,4.2vw,3rem);
+    line-height:1.2;max-width:20ch;margin:0 auto;letter-spacing:-.01em}
+  .closing .quote .em{color:var(--accent-2)}
+  .closing .small{color:var(--muted);margin-top:24px;letter-spacing:.3em;text-transform:uppercase;font-size:.72rem}
+
+  footer{border-top:1px solid var(--line);padding:46px clamp(20px,5vw,40px);background:var(--bg);
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer .brand{font-size:1rem}
+  footer .muted{color:var(--muted);font-size:.8rem}
+  .foot-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .foot-links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);
+    font-family:var(--serif);font-size:.82rem;letter-spacing:.02em;border:1px solid var(--line);
+    border-radius:30px;padding:9px 16px;transition:border-color .3s,color .3s,transform .3s}
+  .foot-links a:hover{border-color:var(--accent);color:var(--accent-2);transform:translateY(-2px)}
+  .foot-links a svg{width:16px;height:16px;flex:0 0 auto}
+
+  /* ---------- author / books ---------- */
+  #author{background:var(--bg);position:relative;overflow:hidden}
+  #author .au-orb{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);
+    z-index:0;opacity:.4;top:10%;right:-160px;
+    background:radial-gradient(circle,rgba(120,90,255,.3),transparent 70%)}
+  #author .wrap{position:relative;z-index:1}
+  .au-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;padding-bottom:10px}
+  @media(max-width:820px){.au-intro{grid-template-columns:1fr}}
+  .au-intro p{color:var(--muted);font-weight:300;font-size:1.05rem;max-width:52ch}
+  .books{display:flex;flex-direction:column;gap:30px;padding:40px 0 110px}
+  .book{display:grid;grid-template-columns:190px 1fr;gap:36px;align-items:center;
+    background:linear-gradient(160deg,rgba(255,255,255,.025),transparent);
+    border:1px solid var(--line);border-radius:18px;padding:32px 34px;transition:border-color .4s}
+  .book:hover{border-color:rgba(232,112,58,.4)}
+  @media(max-width:600px){.book{grid-template-columns:1fr;gap:26px;justify-items:center;text-align:center;padding:30px 24px}}
+  /* CSS-built book cover (faithful to the real artwork) */
+  .cover{position:relative;width:190px;height:285px;border-radius:4px 8px 8px 4px;
+    box-shadow:0 26px 54px -18px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.07);
+    overflow:hidden;transform:perspective(950px) rotateY(-17deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .book:hover .cover{transform:perspective(950px) rotateY(-5deg) translateY(-6px)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;z-index:4;pointer-events:none;
+    background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.06))}
+  .cover .c-top,.cover .c-bot{position:relative;z-index:3}
+  .cover .c-title{font-family:var(--serif);line-height:.92;letter-spacing:-.01em}
+  .cover .c-title .l1{display:block;font-weight:400;font-size:1.02rem;letter-spacing:.04em}
+  .cover .c-title .l2{display:block;font-weight:600;font-size:1.18rem}
+  .cover .c-title .l3{display:block;font-weight:700;font-size:1.74rem;margin-top:2px}
+  .cover .c-sub{font-size:.5rem;letter-spacing:.06em;line-height:1.5;opacity:.85;margin-top:10px;font-weight:400}
+  .cover .c-auth{font-family:var(--serif);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;opacity:.92;font-weight:500}
+  /* WOW INSTINCT — navy + gold + low-poly head */
+  .cover.wow{background:radial-gradient(120% 90% at 70% 55%,#1d2540,#0c1022 70%)}
+  .cover.wow .c-title .l1,.cover.wow .c-title .l2,.cover.wow .c-title .l3{color:#e3a93b}
+  .cover.wow .c-auth{color:#e3a93b}
+  .cover.wow .art{position:absolute;inset:0;z-index:1;opacity:.9;
+    background:
+      radial-gradient(22px 22px at 60% 52%,#ff5b8a,transparent 70%),
+      radial-gradient(26px 26px at 70% 46%,#7b6cff,transparent 70%),
+      radial-gradient(30px 30px at 64% 60%,#2fd6a6,transparent 72%),
+      radial-gradient(24px 24px at 76% 58%,#ffb169,transparent 72%),
+      radial-gradient(40px 40px at 68% 66%,#3a7bd5,transparent 75%);
+    filter:blur(2px) saturate(1.1);mask:radial-gradient(60% 55% at 68% 56%,#000 60%,transparent 100%)}
+  /* CRY BUT WHILE SMILING — black + portrait light */
+  .cover.cry{background:radial-gradient(80% 60% at 50% 62%,#1a1a1d,#000 72%)}
+  .cover.cry .c-title .l1{color:#fff}
+  .cover.cry .c-title .l2{color:#7d7d83}
+  .cover.cry .c-title .l3{color:#fff;font-size:1.62rem}
+  .cover.cry .c-auth{color:#e8e8ea}
+  .cover.cry .art{position:absolute;left:50%;top:46%;width:108px;height:128px;transform:translate(-50%,-30%);z-index:1;
+    background:radial-gradient(50% 60% at 55% 40%,rgba(220,220,225,.5),rgba(120,120,125,.16) 55%,transparent 72%);
+    filter:blur(3px)}
+  .badge-up{display:inline-flex;align-items:center;gap:7px;font-family:var(--serif);font-size:.6rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent-2);font-weight:600;
+    border:1px solid rgba(232,112,58,.5);border-radius:30px;padding:5px 12px;margin-bottom:14px}
+  .badge-up::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 8px var(--glow);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .book-info h3{font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.1;margin-bottom:4px}
+  .book-info .tagline{color:var(--accent-2);font-style:italic;font-size:.95rem;margin-bottom:16px}
+  .book-info p{color:var(--muted);font-weight:300;font-size:.96rem;margin-bottom:14px}
+  .book-info p .em{color:var(--ink)}
+  .book-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .book-meta span{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:30px;padding:5px 12px}
+  @media(max-width:520px){.book-meta{justify-content:center}}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .marquee,.orb,.brand .dot,.scroll-hint .bar{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <a class="brand" href="index.html#top"><span class="dot"></span> Garry Kapoor</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html#strategy">01 Strategy</a>
+    <a href="index.html#process">02 Process</a>
+    <a href="index.html#projects">03 Projects</a>
+    <a href="index.html#author">04 Author</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <div class="grid-lines"></div>
+    <div class="orb a" data-par="0.25"></div>
+    <div class="orb b" data-par="0.18"></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow reveal">Senior UX Leader &amp; Strategist</span>
+    <h1 class="reveal d1">I design for the <span class="em">person carrying the weight</span> — and hold the vision through every handoff.</h1>
+    <p class="sub reveal d2">I lead UX teams that build for the full arc — <strong>not just the welcome, but every stage</strong> through to the moment a person returns, recommends, and brings someone else with them.</p>
+    <div class="hero-cred reveal d3">
+      <span><b>UX Leader</b>, Honeywell Connected Enterprise · <b>25+ years</b></span>
+      <span>Scaled AI-augmented design to <b>300+ engineers</b> across 3 continents</span>
+      <span>Shipped platforms from Honeywell <b>EBI &amp; Experion</b> to autonomous <b>Digital Twins</b></span>
+      <span><b>Author</b> of two books on design &amp; AI</span>
+    </div>
+    <div class="hero-cta reveal d3">
+      <a class="btn primary" href="index.html#strategy">See How I Think
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="index.html#projects">View Featured Work</a>
+    </div>
+  </div>
+  <div class="scroll-hint reveal d4"><span>Scroll</span><span class="bar"></span></div>
+</header>
+
+<div class="strip">
+  <div class="marquee">
+    <span class="mq-set"><span>UX Strategy</span><span>Design Leadership</span><span>AI-Driven Design</span><span>Enterprise Design Systems</span><span>Storyboarding</span><span>Product Vision</span><span>Human-AI Collaboration</span><span>Service Design</span><span>Design Ops</span><span>Team Multiplier</span></span>
+    <span class="mq-set" aria-hidden="true"><span>UX Strategy</span><span>Design Leadership</span><span>AI-Driven Design</span><span>Enterprise Design Systems</span><span>Storyboarding</span><span>Product Vision</span><span>Human-AI Collaboration</span><span>Service Design</span><span>Design Ops</span><span>Team Multiplier</span></span>
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">Executive Summary</span>
+      <h2 class="reveal d1">25+ years turning enterprise complexity into experiences people can actually use.</h2>
+      <p class="reveal d2">Senior UX Leader at <strong>Honeywell Connected Enterprise</strong>. I set UX strategy across <strong>enterprise SaaS, industrial HMI &amp; control systems, autonomous digital twins, smart-building &amp; sustainability platforms, AI-assisted design workflows, and enterprise design systems</strong> — and I build and lead the cross-functional teams of designers, researchers, engineers, and product partners who ship them. I'm accountable for the outcome, not just the artifact.</p>
+    </div>
+
+    <div class="summary-facts">
+      <div class="sf reveal"><div class="k">300+</div><div class="v">Engineers upskilled in an AI-augmented design methodology across Singapore, India &amp; Australia</div></div>
+      <div class="sf reveal d1"><div class="k">50&times;</div><div class="v">Design-to-prototype velocity goal — my UX team now builds directly in code, not static mockups</div></div>
+      <div class="sf reveal d2"><div class="k">40%</div><div class="v">Design debt cut with a unified design system across the Connected Enterprise portfolio</div></div>
+      <div class="sf reveal d3"><div class="k">5</div><div class="v">Flagship platforms shipped — Digital Twin, HMI Site Manager, ROI Dashboard, Sentient &amp; Connected Buildings</div></div>
+    </div>
+
+    <p class="summary-note reveal">The shift behind that speed: my designers now build directly in code with <b>GitHub Copilot</b>, eliminating the Figma handoff. Stakeholders review the real, shipping product &mdash; not an inspiration mockup left for engineering to reinterpret.</p>
+
+    <p class="summary-tags reveal">Partnering with teams at <b>McDonald's</b>, <b>The Home Depot</b>, <b>Amazon</b>, <b>NVIDIA</b>, <b>Vanderbilt University</b> &amp; <b>Climatec</b>.</p>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">01 — Strategy · What Sets Me Apart</span>
+      <h2 class="reveal d1">Strategy begins where the brief ends — with the desire a person can't yet put into words: what are they actually carrying?</h2>
+      <p class="differentiator reveal d1">Most senior candidates show the work. Few show the thinking. <span class="em">This is the thinking.</span></p>
+      <p class="reveal d2">The WOW is never made in the moment — it's made <em>in the air</em>, in the practice of seeing that unarticulated desire before anyone can name it. I connect business objectives to that weight; the KPIs follow from closing the gap between what the business needs and what the person needs but cannot yet say.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="num">01</div>
+        <h3>See what they carry</h3>
+        <p>Before the workshop, before any tool, I observe the person where they actually are and write the weight sentence — the one line that names what they're <em>managing</em>, not just what they're doing. AI can cluster fifty interviews; it never writes that sentence.</p>
+        <div class="tags"><span>Observe</span><span>Weight sentence</span><span>Unarticulated desire</span></div>
+      </div>
+      <div class="pillar reveal d1">
+        <div class="num">02</div>
+        <h3>Hold the vision</h3>
+        <p>The brief is the 100K. The Leverage Brief names the 600K — what becomes possible for the person if the vision holds all the way through. My job is to make it visible before sprint one, and hold it when the room can no longer see it.</p>
+        <div class="tags"><span>Vision</span><span>Leverage</span><span>100K → 600K</span></div>
+      </div>
+      <div class="pillar reveal d2">
+        <div class="num">03</div>
+        <h3>Design the whole arc</h3>
+        <p>Most products are built for the welcome and forget the rest. I design every stage of the arc — through to the person who leaves, returns, and brings someone else — because the experience doesn't end when the screen closes.</p>
+        <div class="tags"><span>Full arc</span><span>Return</span><span>Advocacy</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><div class="big" data-count="600">600</div><div class="lab">Value unlocked beyond the original brief ($K)</div></div>
+      <div class="stat reveal d1"><div class="big" data-count="20">20</div><div class="lab">Cross-functional workshop voices</div></div>
+      <div class="stat reveal d2"><div class="big" data-count="5">5</div><div class="lab">Phases of the experience arc — first touch to advocacy</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">02 — Design Process</span>
+      <h2 class="reveal d1">Six stages. The first three get the question right. The last three keep us from losing the answer.</h2>
+      <p class="reveal d2">Process is not a sequence of steps. It is a series of decisions made before the user arrives — and a discipline for catching the ones that drift after they do. <strong>AI accelerates every stage now — but it never writes the weight sentence or holds the vision. Observation and judgment stay human.</strong></p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><div class="idx">01</div><div>
+        <h3>Sit with the Weight</h3><div class="role">The Edge Exercise — observe, carry, name the moment.</div>
+        <p>I begin where the user begins — not with their job title, but with what they're carrying the moment they open what we made. I go where they actually are, watch, and write one sentence: <strong>what were they carrying while they did it?</strong> Not what they did — what they were managing. That sentence becomes the acceptance criterion for everything that follows.</p></div></div>
+      <div class="step reveal"><div class="idx">02</div><div>
+        <h3>Ask the Real Question</h3><div class="role">Define the problem underneath the brief.</div>
+        <p>The brief in hand is rarely the real one. I run a <strong>Clarity Sprint</strong> — fifteen focused minutes against three questions: Who is the specific person? What moment are they in? What's the one thing that must be true if everything else fails?</p></div></div>
+      <div class="step reveal"><div class="idx">03</div><div>
+        <h3>Map the Leverage</h3><div class="role">The Leverage Brief — what the project actually controls.</div>
+        <p>The brief is the 100K — what we were asked to build. The Leverage Brief names the 600K — the larger opportunity the project controls if the vision holds all the way through. <strong>My job is to make that 600K visible before the first sprint begins</strong> — so the team builds toward it, not just at it.</p></div></div>
+      <div class="step reveal"><div class="idx">04</div><div>
+        <h3>Build the Feeling</h3><div class="role">The Caring Question, then the Collaboration Loop with AI.</div>
+        <p>I start with the Caring Question — <em>what does this feel like if someone actually cares?</em> Then I run the Collaboration Loop with AI: name the gap as a feeling, feed only that back, and go again — until the screen shows what I saw before I opened anything. The test is not <em>does it work</em> — it's <strong>does the person feel more capable holding it.</strong> The room can argue with words; it cannot argue with what it has already felt.</p></div></div>
+      <div class="step reveal"><div class="idx">05</div><div>
+        <h3>Catch the Drift</h3><div class="role">Test, validate, and run the weekly review.</div>
+        <p>Drift arrives as small, reasonable decisions that compound until the product points where nobody chose. Every week I run a <strong>thirty-minute review</strong> against five checks — Edge, Vision, Loop, Arc, Exit — the half hour that prevents eighteen months of drift.</p></div></div>
+      <div class="step reveal"><div class="idx">06</div><div>
+        <h3>Own the Exit</h3><div class="role">The Full Arc Walk — is someone standing in the fifth building?</div>
+        <p>The handoff to engineering is where the work gets tested by gravity. I stay through implementation review, design QA, and the first weeks after launch — and I run the Full Arc Walk, checking every building of the journey for the one where nobody is standing, waiting for the person who leaves and might return. <strong>The ship date is a milestone. The return is the metric.</strong></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">03 — Featured Projects</span>
+      <h2 class="reveal d1">Discover how I transform ideas into impactful digital experiences.</h2>
+    </div>
+
+    <div class="proj-grid">
+      <a class="card reveal" href="projects/digital-twin.html">
+        <div class="media">
+          <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/06/Digital-Twin-EnergyPerformance.jpg" alt="Autonomous Digital Twin" /></div>
+        <div class="body"><h3>Autonomous — Digital Twin</h3>
+          <p><b>The building operator at 2am, alone with eight systems reporting, needs to know in one glance whether she can go back to sleep.</b> The Digital Twin replaces the abstract dashboard with a spatial, living picture — natural-language questions, real-time visualization, what-if simulation. She doesn't read the building anymore. She walks through it.</p>
+          <span class="more">View Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="card reveal d1" href="projects/site-manager.html">
+        <div class="media">
+          <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/05/HMI_project_thumbnail.jpg" alt="HMI Site Manager" /></div>
+        <div class="body"><h3>HMI — Site Manager</h3>
+          <p><b>The site operator walks in at 6am with a list in their head — AHUs to start, RTUs to schedule, lights for the floor that opens at 7.</b> Site Manager strips the interface to the act itself: turn it on, turn it off, configure the page to match the building you actually run.</p>
+          <span class="more">View Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="card reveal" href="projects/roi-dashboard.html">
+        <div class="media">
+          <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/05/ROI-Project-Thumbnail.jpg" alt="ROI Dashboard" /></div>
+        <div class="body"><h3>Web — ROI Dashboard</h3>
+          <p><b>The executive who signed off on the $100K is going into a quarterly review where someone will ask whether it was worth it.</b> The ROI Dashboard turns operational telemetry into a story they can carry into the room — identified, realized, lost, and projected savings, separated cleanly enough to defend each number.</p>
+          <span class="more">View Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="card reveal d1" href="projects/sentient-building.html">
+        <div class="media">
+          <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/06/Sentient-Project-Thumbnail.jpg" alt="Sentient Building" /></div>
+        <div class="body"><h3>Web — Sentient Building</h3>
+          <p><b>A building used to be a thing that broke, and breaking meant a call to someone.</b> The Sentient Building reverses that — it notices its own faults, decides which it can fix, and surfaces the rest to the right person first. Owner, operator, technician — each receives only what they can act on.</p>
+          <span class="more">View Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="card reveal" href="projects/connected-buildings.html">
+        <div class="media">
+          <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/05/Forge-Concept-Project-Thumbnail.jpg" alt="Connected Buildings" /></div>
+        <div class="body"><h3>Web — Connected Buildings</h3>
+          <p><b>A customer with thirty sites cannot read thirty dashboards.</b> The portfolio view answers one question across all of them: where is value being identified, lost, realized, and projected — across Energy, Asset Lifecycle, and Operations? The morning that used to be spent assembling that picture now opens on a single screen.</p>
+          <span class="more">View Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="card reveal d1" href="projects/farewell-gift.html">
+        <div class="media">
+          <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/05/John-Project-Thumbnail.jpg" alt="Farewell Gift" /></div>
+        <div class="body"><h3>Farewell Gift</h3>
+          <p><b>After 27 years, John Bandringa was leaving — and a corporate goodbye would have missed him entirely.</b> So we asked the team a different question: what is the moment with John you carry with you? The answers became something only the people who worked with him could have made. Not a product — a record of what they carried together.</p>
+          <span class="more">View Project <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <span class="au-orb"></span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal">04 — Author</span>
+      <div class="au-intro">
+        <h2 class="reveal d1">Beyond the screen, I write — books about what people carry, and what no machine can feel for them.</h2>
+        <p class="reveal d2">A philosophy of designing for the human on the other side of the work. The life that taught me to see them — a boy from the slums of Delhi, following his father's colors all the way to the horizon. And a forthcoming field guide to the practice behind every WOW.</p>
+      </div>
+    </div>
+
+    <div class="books">
+      <div class="book reveal">
+        <div class="cover">
+          <img loading="lazy" src="assets/theWow-Front-Cover.jpg" alt="The WOW Instinct — book cover" />
+        </div>
+        <div class="book-info">
+          <h3>The WOW Instinct</h3>
+          <div class="tagline">What AI Can't Feel and You Can</div>
+          <p>The part of us that knows something is true before we can explain why. It cannot be manufactured. It cannot be prompted. <span class="em">It can only be earned.</span> Seven parts move from the fear that AI will replace you, through the philosophy that equips you — Vision, Clarity, Delegation — to the tools that let you act on Monday morning.</p>
+          <p><span class="em">"The person who has seen the colors can only make a colorful picture."</span></p>
+          <div class="book-meta"><span>Design &amp; Leadership</span><span>First Edition · 2026</span><span>7 Parts</span></div>
+          <a class="btn ghost" href="https://www.amazon.com/WOW-Instinct-What-Cant-Feel-ebook/dp/B0FH1QK4BN/" target="_blank" rel="noopener">Order on Amazon
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="book reveal d1">
+        <div class="cover">
+          <img loading="lazy" src="assets/BookCover-Final.jpg" alt="Cry But While Smiling — book cover" />
+        </div>
+        <div class="book-info">
+          <h3>Cry But While Smiling</h3>
+          <div class="tagline">Grief and joy, in the same breath</div>
+          <p>Not smiling <span class="em">despite</span> crying — smiling <span class="em">while</span> the crying is still happening. A man past 45, still carrying his father's colors: the slums of Delhi, a chandelier in a Gurudwara at 2am, a ball that jumped when he pressed the spacebar, and the table he always dreamed of setting.</p>
+          <p><span class="em">"Black and white is not the absence of color — it is the absence of light. He was the light, and these pages are what he left behind when he went."</span></p>
+          <div class="book-meta"><span>Memoir</span><span>First Edition · 2026</span><span>Thirteen Weights</span></div>
+          <a class="btn ghost" href="https://www.amazon.com/Cry-But-While-Smiling-sync-ebook/dp/B0GJPL4Z14/" target="_blank" rel="noopener">Order on Amazon
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="book reveal d2">
+        <div class="cover">
+          <img loading="lazy" src="assets/in-the-air-cover.svg" alt="In the Air — book cover" />
+        </div>
+        <div class="book-info">
+          <span class="badge-up">Upcoming · 2026</span>
+          <h3>In the Air</h3>
+          <div class="tagline">The Practice Behind Every WOW</div>
+          <p>How to build experiences that answer the desire a person can't yet put into words. <span class="em">The WOW is not made in the moment. It is made in the air</span> — in the practice of seeing what someone is carrying before they can name it. The follow-up to The WOW Instinct: a field guide to Human-AI creative practice, structured as five buildings — See, Listen, Touch, Taste, Smell — each with a named practice, from the Edge Exercise to the Full Arc Walk.</p>
+          <p><span class="em">"Your hands are already in the air. This book teaches them where to go."</span></p>
+          <div class="book-meta"><span>Unarticulated Desire</span><span>Human-AI Practice</span><span>5 Buildings</span></div>
+          <a class="btn ghost" href="mailto:garrykapoor@gmail.com?subject=In%20the%20Air%20—%20Notify%20me">Notify Me on Release
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" id="contact">
+  <div class="hero-bg"><div class="orb a" style="opacity:.4;top:auto;bottom:-160px;right:30%"></div></div>
+  <div class="wrap">
+    <p class="eyebrow reveal" style="justify-content:center">In today's world</p>
+    <p class="quote reveal d1">The differentiator is no longer the features on the surface. <span class="em">It's the unspoken weight you lift from the person behind it.</span></p>
+    <div class="reveal d2" style="margin-top:38px">
+      <a class="btn primary" href="mailto:garrykapoor@gmail.com">Start a Conversation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="small reveal d3">Senior UX Leader &amp; Strategist</p>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="index.html#top"><span class="dot"></span> Garry Kapoor</a>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/garrykapoor/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn</a>
+    <a href="https://www.garrykapoor.com/assets/GarryKapoor_Resume.pdf" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      Résumé</a>
+    <a href="mailto:garrykapoor@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Email</a>
+  </div>
+  <span class="muted">© 2026 Garry Kapoor</span>
+</footer>
+
+<script>
+  // progress + nav scroll state + parallax
+  const nav=document.getElementById('nav'), prog=document.getElementById('progress');
+  const orbs=document.querySelectorAll('[data-par]');
+  function onScroll(){
+    const y=window.scrollY, h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(y/h*100)+'%';
+    nav.classList.toggle('scrolled', y>40);
+    orbs.forEach(o=>{const s=parseFloat(o.dataset.par); o.style.transform=`translateY(${y*s}px)`;});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // mobile nav
+  const tgl=document.getElementById('navToggle'), links=document.getElementById('navLinks');
+  function setMenu(open){
+    links.classList.toggle('open',open);
+    nav.classList.toggle('menu-open',open);
+    tgl.setAttribute('aria-expanded',open);
+    document.body.style.overflow=open?'hidden':'';
+  }
+  tgl.addEventListener('click',()=>setMenu(!links.classList.contains('open')));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  window.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
+  // cursor glow
+  const glow=document.getElementById('glow');
+  if(window.matchMedia('(pointer:fine)').matches){
+    window.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+  } else { glow.style.display='none'; }
+
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in');
+      if(en.target.querySelector?.('[data-count]')||en.target.dataset?.count!==undefined){} io.unobserve(en.target);}});
+  },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // animated counters — real number lives in the HTML (crawlers see the truth);
+  // JS zeroes it immediately, then animates up on scroll.
+  const counters=document.querySelectorAll('[data-count]');
+  counters.forEach(el=>{ el.textContent='0'; });
+  const cio=new IntersectionObserver((es)=>{
+    es.forEach(en=>{ if(!en.isIntersecting) return; const el=en.target;
+      const target=+el.dataset.count; const dur=1400, t0=performance.now();
+      function tick(now){ const p=Math.min((now-t0)/dur,1); const e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e); if(p<1) requestAnimationFrame(tick); }
+      requestAnimationFrame(tick); cio.unobserve(el);});
+  },{threshold:.6});
+  counters.forEach(c=>cio.observe(c));
+</script>
+</body>
+</html>

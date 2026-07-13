@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>ROI Dashboard — Garry Kapoor</title>
+<meta name="description" content="The ROI Dashboard — turning operational telemetry into a story executives can defend. A UX case study by Garry Kapoor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <a class="brand" href="../index.html"><span class="dot"></span> Garry Kapoor</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#strategy">Strategy</a>
+    <a href="../index.html#process">Process</a>
+    <a href="../index.html#projects" class="active">Projects</a>
+    <a href="../index.html#author">Author</a>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <span class="orb a" data-par="0.2"></span>
+  <span class="orb b" data-par="0.14"></span>
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <a class="back-link" href="../index.html#projects">← Back to Projects</a>
+    <div class="kicker reveal">Web · ROI Dashboard</div>
+    <h1 class="reveal d1">The executive who signed off on the $100K is going into a quarterly review where someone will ask whether it was worth it.</h1>
+    <p class="lede reveal d2">They need an answer, not a spreadsheet. The ROI Dashboard turns operational telemetry into a story they can carry into the room — <b>identified, realized, lost, and projected savings, separated cleanly enough to defend each number across the table.</b></p>
+    <div class="hero-shot reveal d3">
+      <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/06/main-page-ROI.png" alt="ROI Dashboard main view" />
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="meta reveal">
+    <div class="cell"><div class="who">Garry Kapoor</div><div class="role">Senior UX Leader, Connected Buildings</div></div>
+    <div class="cell"><div class="who">Ronny Scherf</div><div class="role">Offering</div></div>
+    <div class="cell"><div class="who">Ashish Parmar</div><div class="role">Sr. Product Owner</div></div>
+    <div class="cell"><div class="who">3 Weeks</div><div class="role">Timeline</div></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">The Person</div>
+    <h2>Field Service Engineer.</h2>
+    <p>"I want to assess how a fault identified by 'The Solution' affects energy costs, so I can better prioritize my tasks and clearly demonstrate my role in achieving energy savings." The impact of a fault is determined by recognizing that the system catches issues often missed until much later in standard maintenance cycles — <b>detecting and resolving inefficiencies early to achieve measurable, defensible savings.</b></p>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">01 — What We Identified</div>
+    <h2>Four or five customer interviews surfaced three pain points.</h2>
+    <div class="tags"><span>Pain-points</span><span>Expectations</span></div>
+    <div class="findings">
+      <div class="finding"><h4>Lack of trust in the KPIs</h4><p>Total faults and comfort level were never explained. Customers assumed they followed a standard like ASHRAE — but couldn't tell.</p></div>
+      <div class="finding"><h4>Rules flooded the system</h4><p>Faults were generated from 200 pre-defined rules, all enabled by default — burying the system in noise too large to clear.</p></div>
+      <div class="finding"><h4>What ROI, based on which fault?</h4><p>Technicians were assigned faults, but managers had no sense of the return on fixing any one of them — so faults were ignored by default.</p></div>
+    </div>
+    <div class="pull">The customer wants to understand: if they spent $100K, <span class="em">what return are they getting back?</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">02 — Building Consensus</div>
+    <h2>Before any wireframe, I rebuilt the system's logic into one map.</h2>
+    <p>The distrust started with numbers nobody could trace. So before designing a single screen, I reconstructed how the system actually derives cost and comfort into one data-flow map, then walked Offering, Product, and Engineering through it together — until the fix each team signed off on was provably the same fix. <b>That shared map, not a deck, is what kept three teams pointed at one outcome.</b></p>
+    <div class="hero-shot" style="margin-top:24px"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/06/ROI_data-mapping-scaled.gif" alt="ROI data-flow mapping" /></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">03 — What We Proposed</div>
+    <h2>Make the logic visible. Separate the savings.</h2>
+    <div class="tags"><span>Outcome</span><span>Content</span><span>Method</span></div>
+    <p>I proposed a solution where the user can see the logic behind how each cost is calculated, and added KPIs that clearly separate <b>identified, lost, projected, and realized savings</b> across Energy, Asset Lifecycle, and Operational dimensions — so every number can stand on its own the moment a customer questions it.</p>
+    <div class="surfaces">
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/06/ROI-Calculation-Explain.jpg" alt="ROI calculation explained" /></div>
+        <div class="cap"><h4>The calculation, explained</h4><p>The logic behind every saving made transparent — trust restored at the source.</p></div></div>
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2025/06/Site-Dashboard-1-scaled.jpg" alt="Site dashboard" /></div>
+        <div class="cap"><h4>The site dashboard</h4><p>One building's story — identified, lost, realized, and projected savings, defensible line by line.</p></div></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">04 — Outcome</div>
+    <h2>A KPI the customer could finally defend.</h2>
+    <p>By giving every figure a visible origin, the dashboard turned numbers the customer had quietly stopped trusting into ones a facility manager could carry into a quarterly review and defend line by line. The single-site model proven here is what later scaled up into the <a href="connected-buildings.html" style="color:var(--accent-2)">Connected Buildings</a> portfolio view.</p>
+  </div>
+
+  <div class="moment reveal">
+    <p class="q">Not a spreadsheet to defend — <span class="em">an answer to bring into the room.</span></p>
+  </div>
+
+  <div class="next reveal">
+    <a href="sentient-building.html">
+      <div><div class="lab">Next Project</div><div class="ttl">Web — Sentient Building</div></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <a class="brand" href="../index.html"><span class="dot"></span> Garry Kapoor</a>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/garrykapoor/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn</a>
+    <a href="../assets/GarryKapoor_Resume.docx" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      Résumé</a>
+    <a href="mailto:garrykapoor@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Email</a>
+  </div>
+  <span class="muted">© 2026 Garry Kapoor</span>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

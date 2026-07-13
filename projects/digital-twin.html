@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Autonomous Digital Twin — Garry Kapoor</title>
+<meta name="description" content="The Autonomous Digital Twin — a spatial, conversational reimagining of how operators understand the buildings they run. A UX case study by Garry Kapoor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <a class="brand" href="../index.html"><span class="dot"></span> Garry Kapoor</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#strategy">Strategy</a>
+    <a href="../index.html#process">Process</a>
+    <a href="../index.html#projects" class="active">Projects</a>
+    <a href="../index.html#author">Author</a>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <span class="orb a" data-par="0.2"></span>
+  <span class="orb b" data-par="0.14"></span>
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <a class="back-link" href="../index.html#projects">← Back to Projects</a>
+    <div class="kicker reveal">Connected Buildings · Autonomous Digital Twin</div>
+    <h1 class="reveal d1">The building operator at 2am, alone with eight systems reporting, needs to know in one glance whether she can go back to sleep.</h1>
+    <p class="lede reveal d2">A reimagining of how facility managers, engineers, and operations leaders understand the buildings they're responsible for. <b>She doesn't read the building anymore. She walks through it.</b></p>
+    <div class="hero-shot reveal d3">
+      <img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/02/campus-9a.png" alt="Autonomous Digital Twin — campus view" />
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="meta reveal">
+    <div class="cell"><div class="who">Garry Kapoor</div><div class="role">Senior UX Leader, Connected Buildings</div></div>
+    <div class="cell"><div class="who">Prabhat Ranjan</div><div class="role">Chief Technology Officer</div></div>
+    <div class="cell"><div class="who">7 Weeks</div><div class="role">Timeline</div></div>
+    <div class="cell"><div class="who">HMI · 3D · NLP</div><div class="role">Domain</div></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">01 — The Person</div>
+    <h2>Sarah, and the weight she carried into every tool.</h2>
+    <p>Forty-two years old. Fifteen years managing building systems. She knows her building the way a musician knows their instrument — which AHU runs hot in August, which alarm at 2am is the one that means <em>get out of bed.</em> What she could not do — what the tools never let her do — was <b>see</b> her building. Not the floor plan. Not the schematic. The building as it actually behaved.</p>
+    <div class="pull">"I know Floor 8 has high energy consumption. But I have no idea which part of the floor, or which equipment, is causing it."</div>
+    <p>She was not the only one carrying it. The <b>Building Engineer</b> spent 20 minutes answering a question that should have taken 20 seconds, because the answer lived in three systems and required memorized asset IDs. The <b>Operations Manager</b> spent more time explaining the data than showing the insight. Three roles, three versions of the same weight: <b>the building was a thing that demanded to be decoded before it could be managed.</b></p>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">02 — The Brief, and What Was Underneath It</div>
+    <h2>What we were asked to build vs. what the project actually controlled.</h2>
+    <p>The brief was a dashboard. A better one — clearer KPIs, faster navigation. That was the <b>100K</b>: real, deliverable, defensible in a sprint review. But the brief was not the real question. The real question was the one Sarah asked without asking it, every time she opened the tools at 2am: <em>"Why am I being made to decode a building I already know?"</em></p>
+    <p>A better dashboard would have answered the brief. It would not have answered her question. That gap was the <b>600K</b> — what this project actually controlled if the vision held all the way through:</p>
+    <div class="findings">
+      <div class="finding"><h4>Navigate, don't decode</h4><p>Sarah stops decoding her building and starts navigating it.</p></div>
+      <div class="finding"><h4>20 minutes → 20 seconds</h4><p>The engineer's expertise lives in the work instead of disappearing under it.</p></div>
+      <div class="finding"><h4>A story, not a spreadsheet</h4><p>The operations manager walks into the briefing carrying a narrative.</p></div>
+      <div class="finding"><h4>A relationship</h4><p>The building stops being tolerated and becomes something the team has a relationship with.</p></div>
+    </div>
+    <div class="pull">The 100K was the milk. The 600K was what I found <span class="em">when I checked the fridge.</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">03 — What We Found</div>
+    <h2>Observation, contextual inquiry, and the pattern that named the real problem.</h2>
+    <p>Interviews, on-site observation, and workflow mapping with facility managers, engineers, and operations leaders across multiple buildings. The patterns were consistent enough that they became one diagnosis:</p>
+    <div class="findings">
+      <div class="finding"><h4>7–12 clicks</h4><p>To reach a single insight.</p></div>
+      <div class="finding"><h4>3–5 tools</h4><p>Open simultaneously to answer one question.</p></div>
+      <div class="finding"><h4>Asset IDs memorized</h4><p>Because the system that named them didn't help you find them.</p></div>
+      <div class="finding"><h4>Hours of reporting</h4><p>Every week, because the data lived in places that did not speak to each other.</p></div>
+    </div>
+    <p>But the biggest insight was the one that changed the project: <b>users weren't struggling because they lacked data. They were struggling because the data wasn't connected to the real, physical space they worked in.</b></p>
+    <div class="pull">Instead of forcing people to think like software, <span class="em">we let the software think like people.</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">04 — Holding the Vision</div>
+    <h2>The rebellion was quieter than argument.</h2>
+    <p>When I brought the 600K version to the room, the resistance wasn't disagreement — they couldn't <em>see</em> it. The 3D, spatial, conversational version of building management existed only in imagination. Every design project has a 0% period: the kickoff. The budget is approved, the whiteboard is blank, everyone nods. Then pressure arrives, and someone reasonable puts the schematic on the table. <em>Let's just ship the dashboard.</em></p>
+    <p>I held this one through building, not through argument. Every iteration moved the invisible picture one step closer to visible. <b>The rebellion was not in refusing to do the assigned work. It was refusing to let the assigned work be a dead end.</b></p>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">05 — Design Principles</div>
+    <h2>Five principles I held the work against, every sprint.</h2>
+    <div class="principles">
+      <div class="principle"><div class="i">01</div><h4>Spatial before symbolic</h4><p>Show data where it lives — in rooms, on floors, inside the asset itself.</p></div>
+      <div class="principle"><div class="i">02</div><h4>Plain language, not menus</h4><p>If Sarah can describe it in one sentence, the system should answer in one.</p></div>
+      <div class="principle"><div class="i">03</div><h4>Progressive depth</h4><p>Building → floor → room → asset. The depth waits for the user.</p></div>
+      <div class="principle"><div class="i">04</div><h4>Anomaly before alert</h4><p>Surface the unusual before it becomes an emergency — to the person who can act.</p></div>
+      <div class="principle"><div class="i">05</div><h4>The building is the interface</h4><p>The screen is a window into the building, never the thing being managed.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">06 — What We Built</div>
+    <h2>Six surfaces, each one a moment in Sarah's day.</h2>
+    <div class="surfaces">
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/02/Building-9a.jpg" alt="Building view" /></div>
+        <div class="cap"><h4>Building view</h4><p>The campus, alive. Energy performance overlays the structure itself, so anomalies are visible before they're named.</p></div></div>
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/02/Digital-Twin-8th-floor.jpg" alt="Energy performance" /></div>
+        <div class="cap"><h4>Energy performance</h4><p>Floor 8, identified in seconds. The high-consumption area appears as a hot zone the moment she opens the floor. The data is a place now.</p></div></div>
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/02/Digital-Twin-Conversational.jpg" alt="Conversational interface" /></div>
+        <div class="cap"><h4>Conversational interface</h4><p>Ask in English. "How many VAVs in the executive offices?" The system finds the assets and answers in Sarah's language.</p></div></div>
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/02/Digital-Twin-future-simulation.jpg" alt="Future simulation" /></div>
+        <div class="cap"><h4>Future simulation</h4><p>What happens if? Model a setpoint change or equipment failure and watch the building respond — before touching the real one.</p></div></div>
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/02/Digital-Twin-serviceCases.jpg" alt="Service cases" /></div>
+        <div class="cap"><h4>Service cases</h4><p>Anomaly to action. The system surfaces issues to the right person first — in an order that protects their work and judgment.</p></div></div>
+      <div class="surface"><div class="shot"><img loading="lazy" src="https://garrykapoor.com/wp-content/uploads/2026/02/Digital-Twin-Report.jpg" alt="Reporting" /></div>
+        <div class="cap"><h4>Reporting</h4><p>The story, ready for the room. The briefing is already there — a narrative the executive reads, the engineer defends, the operator recognizes.</p></div></div>
+    </div>
+  </div>
+
+  <div class="moment reveal">
+    <div class="num" style="color:var(--accent);font-family:var(--serif);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase">07 — The Moment</div>
+    <p class="q" style="margin-top:14px">We put the Digital Twin in front of Sarah for the first time. She moved through the virtual building, saw the anomaly before it surfaced as an alert, ran the simulation, went quiet — and said: <span class="em">"This is what I always needed. I just didn't know it existed."</span></p>
+    <div class="by">That sentence is the case study. Everything before it is the work that made it possible.</div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">08 — The Learning</div>
+    <h2>What this project taught me.</h2>
+    <p>The 600K is never the bigger version of the 100K. It is a different question altogether — one the brief was never written to ask. The job is to make the 600K visible from the first sprint, so every decision downstream points toward the version of the product the user will recognize as the one they always needed.</p>
+    <div class="pull">Bring the milk. Always. But never come home <span class="em">without checking the fridge first.</span></div>
+  </div>
+
+  <div class="next reveal">
+    <a href="site-manager.html">
+      <div><div class="lab">Next Project</div><div class="ttl">HMI — Site Manager</div></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <a class="brand" href="../index.html"><span class="dot"></span> Garry Kapoor</a>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/garrykapoor/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn</a>
+    <a href="../assets/GarryKapoor_Resume.docx" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      Résumé</a>
+    <a href="mailto:garrykapoor@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Email</a>
+  </div>
+  <span class="muted">© 2026 Garry Kapoor</span>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
