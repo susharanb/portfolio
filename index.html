@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Garry Kapoor | Senior UX Leader &amp; Strategist — Enterprise Product Design</title>
-<meta name="description" content="Garry Kapoor — Senior UX Leader & Strategist with 25+ years in enterprise UX, currently UX Leader at Honeywell Connected Enterprise. Case studies in Digital Twin, HMI, dashboards, IoT, and intelligent building design." />
+<title>Susharan Banerjee | Product Design &amp; Strategy Specialist — Enterprise UX, Digital Trust &amp; AI-First Design</title>
+<meta name="description" content="Susharan Banerjee — Product Design & Strategy Specialist in enterprise UX. Compliance-first eSignature & consent design, AI-native design systems, and end-to-end craft across SaaS, digital trust, procurement & publishing." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#070708;
-    --bg-soft:#0e0e11;
-    --panel:#121217;
-    --ink:#f4f3f0;
-    --muted:#9a9aa6;
+    --bg:#080b0b;
+    --bg-soft:#0c1110;
+    --panel:#101616;
+    --ink:#f1f2f0;
+    --muted:#869490;
     --line:rgba(255,255,255,.08);
-    --accent:#e8703a;       /* warm ember */
-    --accent-2:#ffb169;
-    --glow:rgba(232,112,58,.45);
+    --accent:#35a99e;       /* deep teal */
+    --accent-2:#8fd6cd;
+    --glow:rgba(53,169,158,.45);
     --serif:"Space Grotesk",sans-serif;
     --sans:"Inter",sans-serif;
     --maxw:1200px;
@@ -58,15 +58,15 @@
     border-bottom:1px solid transparent;
   }
   nav.scrolled{
-    background:rgba(7,7,8,.72);backdrop-filter:blur(14px);
+    background:rgba(8,11,11,.72);backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);padding:12px clamp(20px,5vw,56px);
   }
   .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);position:relative;z-index:3;
     font-weight:600;letter-spacing:.5px;font-size:1.05rem;text-decoration:none;color:var(--ink)}
   .brand .dot{width:30px;height:34px;flex:0 0 auto;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    -webkit-mask:url(assets/gk-logo.svg) center/contain no-repeat;
-    mask:url(assets/gk-logo.svg) center/contain no-repeat;
+    -webkit-mask:url(assets/sb-logo.svg) center/contain no-repeat;
+    mask:url(assets/sb-logo.svg) center/contain no-repeat;
     filter:drop-shadow(0 0 10px var(--glow));transition:transform .5s ease}
   .brand:hover .dot{transform:translateY(-2px) scale(1.05)}
   .nav-links{display:flex;gap:4px;align-items:center}
@@ -90,7 +90,7 @@
     .nav-toggle{display:block}
     .nav-links{position:fixed;top:0;left:0;z-index:1;width:100vw;height:100vh;height:100dvh;flex-direction:column;
       justify-content:center;align-items:center;gap:4px;padding:96px 28px 48px;
-      background:#08080a;
+      background:#0a1211;
       transform:translateX(100%);opacity:0;visibility:hidden;
       transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .4s ease,visibility 0s linear .5s}
     .nav-links.open{transform:translateX(0);opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .4s ease}
@@ -121,9 +121,9 @@
   .hero-bg{position:absolute;inset:0;z-index:-1}
   .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
   .orb.a{width:480px;height:480px;top:-120px;right:-80px;
-    background:radial-gradient(circle,rgba(232,112,58,.5),transparent 70%)}
+    background:radial-gradient(circle,rgba(53,169,158,.5),transparent 70%)}
   .orb.b{width:420px;height:420px;bottom:-140px;left:-100px;
-    background:radial-gradient(circle,rgba(120,90,255,.28),transparent 70%)}
+    background:radial-gradient(circle,rgba(120,210,198,.28),transparent 70%)}
   .grid-lines{position:absolute;inset:0;opacity:.35;
     background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
     background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000,transparent 90%)}
@@ -137,10 +137,28 @@
     border-left:2px solid var(--accent);line-height:1.3}
   .hero-cred span b{color:var(--ink);font-weight:600}
   .hero-cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+  /* hero two-column layout with portrait */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,420px);
+    gap:clamp(30px,5vw,80px);align-items:center}
+  .hero-portrait{position:relative;display:flex;justify-content:center;align-items:flex-start;
+    align-self:flex-start;margin-top:44px}
+  .hero-portrait::before{content:"";position:absolute;z-index:0;
+    width:118%;aspect-ratio:1;left:50%;top:46%;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(53,169,158,.30),rgba(53,169,158,.10) 45%,transparent 70%);
+    filter:blur(10px)}
+  .hero-portrait img{position:relative;z-index:1;width:100%;max-width:420px;height:auto;
+    display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45));
+    -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 99%);
+    mask-image:linear-gradient(to bottom,#000 82%,transparent 99%)}
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:20px}
+    .hero-portrait{order:-1;max-width:300px;margin:0 auto}
+    .hero-portrait img{max-width:300px}
+  }
   .btn{font-family:var(--serif);font-size:.86rem;letter-spacing:.04em;text-decoration:none;
     padding:14px 28px;border-radius:40px;display:inline-flex;align-items:center;gap:10px;
     transition:transform .3s,box-shadow .3s,background .3s,color .3s;font-weight:500}
-  .btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#1a0d05;
+  .btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#04140f;
     box-shadow:0 10px 30px -8px var(--glow)}
   .btn.primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px var(--glow)}
   .btn.ghost{border:1px solid var(--line);color:var(--ink)}
@@ -196,7 +214,7 @@
   @media(max-width:480px){.summary-facts{grid-template-columns:1fr}}
   .sf{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 24px;
     transition:transform .4s,border-color .4s}
-  .sf:hover{transform:translateY(-5px);border-color:rgba(232,112,58,.4)}
+  .sf:hover{transform:translateY(-5px);border-color:rgba(53,169,158,.4)}
   .sf .k{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1;
     background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .sf .v{color:var(--muted);font-size:.9rem;font-weight:300;margin-top:12px;line-height:1.5}
@@ -244,9 +262,9 @@
   .card .media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.92)}
   .card:hover .media img{transform:scale(1.07)}
   .card .media::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 40%,rgba(7,7,8,.85))}
+    background:linear-gradient(180deg,transparent 40%,rgba(8,11,11,.85))}
   .card .badge{position:absolute;top:16px;left:16px;z-index:2;font-family:var(--serif);font-size:.66rem;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(7,7,8,.55);
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(8,11,11,.55);
     border:1px solid var(--line);backdrop-filter:blur(6px);padding:7px 13px;border-radius:30px}
   .card .body{padding:24px 26px 28px}
   .card h3{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin-bottom:12px}
@@ -276,11 +294,11 @@
   .foot-links a svg{width:16px;height:16px;flex:0 0 auto}
 
   /* ---------- author / books ---------- */
-  #author{background:var(--bg);position:relative;overflow:hidden}
-  #author .au-orb{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);
+  #recognition{background:var(--bg);position:relative;overflow:hidden}
+  #recognition .au-orb{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);
     z-index:0;opacity:.4;top:10%;right:-160px;
-    background:radial-gradient(circle,rgba(120,90,255,.3),transparent 70%)}
-  #author .wrap{position:relative;z-index:1}
+    background:radial-gradient(circle,rgba(120,210,198,.3),transparent 70%)}
+  #recognition .wrap{position:relative;z-index:1}
   .au-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;padding-bottom:10px}
   @media(max-width:820px){.au-intro{grid-template-columns:1fr}}
   .au-intro p{color:var(--muted);font-weight:300;font-size:1.05rem;max-width:52ch}
@@ -288,7 +306,7 @@
   .book{display:grid;grid-template-columns:190px 1fr;gap:36px;align-items:center;
     background:linear-gradient(160deg,rgba(255,255,255,.025),transparent);
     border:1px solid var(--line);border-radius:18px;padding:32px 34px;transition:border-color .4s}
-  .book:hover{border-color:rgba(232,112,58,.4)}
+  .book:hover{border-color:rgba(53,169,158,.4)}
   @media(max-width:600px){.book{grid-template-columns:1fr;gap:26px;justify-items:center;text-align:center;padding:30px 24px}}
   /* CSS-built book cover (faithful to the real artwork) */
   .cover{position:relative;width:190px;height:285px;border-radius:4px 8px 8px 4px;
@@ -314,21 +332,12 @@
       radial-gradient(22px 22px at 60% 52%,#ff5b8a,transparent 70%),
       radial-gradient(26px 26px at 70% 46%,#7b6cff,transparent 70%),
       radial-gradient(30px 30px at 64% 60%,#2fd6a6,transparent 72%),
-      radial-gradient(24px 24px at 76% 58%,#ffb169,transparent 72%),
+      radial-gradient(24px 24px at 76% 58%,#8fd6cd,transparent 72%),
       radial-gradient(40px 40px at 68% 66%,#3a7bd5,transparent 75%);
     filter:blur(2px) saturate(1.1);mask:radial-gradient(60% 55% at 68% 56%,#000 60%,transparent 100%)}
-  /* CRY BUT WHILE SMILING — black + portrait light */
-  .cover.cry{background:radial-gradient(80% 60% at 50% 62%,#1a1a1d,#000 72%)}
-  .cover.cry .c-title .l1{color:#fff}
-  .cover.cry .c-title .l2{color:#7d7d83}
-  .cover.cry .c-title .l3{color:#fff;font-size:1.62rem}
-  .cover.cry .c-auth{color:#e8e8ea}
-  .cover.cry .art{position:absolute;left:50%;top:46%;width:108px;height:128px;transform:translate(-50%,-30%);z-index:1;
-    background:radial-gradient(50% 60% at 55% 40%,rgba(220,220,225,.5),rgba(120,120,125,.16) 55%,transparent 72%);
-    filter:blur(3px)}
   .badge-up{display:inline-flex;align-items:center;gap:7px;font-family:var(--serif);font-size:.6rem;
     letter-spacing:.22em;text-transform:uppercase;color:var(--accent-2);font-weight:600;
-    border:1px solid rgba(232,112,58,.5);border-radius:30px;padding:5px 12px;margin-bottom:14px}
+    border:1px solid rgba(53,169,158,.5);border-radius:30px;padding:5px 12px;margin-bottom:14px}
   .badge-up::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);
     box-shadow:0 0 8px var(--glow);animation:pulse 2s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -357,13 +366,13 @@
 <div class="progress" id="progress"></div>
 
 <nav id="nav">
-  <a class="brand" href="index.html#top"><span class="dot"></span> Garry Kapoor</a>
+  <a class="brand" href="index.html#top"><span class="dot"></span> Susharan Banerjee</a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
   <div class="nav-links" id="navLinks">
     <a href="index.html#strategy">01 Strategy</a>
     <a href="index.html#process">02 Process</a>
     <a href="index.html#projects">03 Projects</a>
-    <a href="index.html#author">04 Author</a>
+    <a href="index.html#recognition">04 Recognition</a>
     <a href="index.html#contact">Contact</a>
   </div>
 </nav>
@@ -375,20 +384,25 @@
     <div class="orb a" data-par="0.25"></div>
     <div class="orb b" data-par="0.18"></div>
   </div>
-  <div class="wrap">
-    <span class="eyebrow reveal">Senior UX Leader &amp; Strategist</span>
-    <h1 class="reveal d1">I design for the <span class="em">person carrying the weight</span> — and hold the vision through every handoff.</h1>
-    <p class="sub reveal d2">I lead UX teams that build for the full arc — <strong>not just the welcome, but every stage</strong> through to the moment a person returns, recommends, and brings someone else with them.</p>
-    <div class="hero-cred reveal d3">
-      <span><b>UX Leader</b>, Honeywell Connected Enterprise · <b>25+ years</b></span>
-      <span>Scaled AI-augmented design to <b>300+ engineers</b> across 3 continents</span>
-      <span>Shipped platforms from Honeywell <b>EBI &amp; Experion</b> to autonomous <b>Digital Twins</b></span>
-      <span><b>Author</b> of two books on design &amp; AI</span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Product Design &amp; Strategy Specialist</span>
+      <h1 class="reveal d1">I turn enterprise complexity into <span class="em">experiences people trust instantly</span> — and hold the vision from research to shipped UI.</h1>
+      <p class="sub reveal d2">Working across enterprise SaaS, digital trust, procurement &amp; publishing — as a <strong>hands-on senior designer, not just a reviewer</strong>, owning the work from the first interview to the UI that ships.</p>
+      <div class="hero-cred reveal d3">
+        <span><b>Senior UX Manager</b>, Certinal (a Zycus company)</span>
+        <span><b>$860K</b> revenue via compliance-first eSignature UX · <b>48</b> global enterprise clients</span>
+        <span>Built a <b>Claude-powered design system</b> — weeks of UI work down to a day</span>
+        <span>AI-first workflows cutting design-to-engineering effort <b>~72%</b></span>
+      </div>
+      <div class="hero-cta reveal d3">
+        <a class="btn primary" href="index.html#strategy">See How I Work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="index.html#projects">View Featured Work</a>
+      </div>
     </div>
-    <div class="hero-cta reveal d3">
-      <a class="btn primary" href="index.html#strategy">See How I Think
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn ghost" href="index.html#projects">View Featured Work</a>
+    <div class="hero-portrait reveal d2">
+      <img src="assets/susharan-portrait.png" alt="Portrait of Susharan Banerjee" width="392" height="501" />
     </div>
   </div>
   <div class="scroll-hint reveal d4"><span>Scroll</span><span class="bar"></span></div>
@@ -406,20 +420,20 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow reveal">Executive Summary</span>
-      <h2 class="reveal d1">25+ years turning enterprise complexity into experiences people can actually use.</h2>
-      <p class="reveal d2">Senior UX Leader at <strong>Honeywell Connected Enterprise</strong>. I set UX strategy across <strong>enterprise SaaS, industrial HMI &amp; control systems, autonomous digital twins, smart-building &amp; sustainability platforms, AI-assisted design workflows, and enterprise design systems</strong> — and I build and lead the cross-functional teams of designers, researchers, engineers, and product partners who ship them. I'm accountable for the outcome, not just the artifact.</p>
+      <h2 class="reveal d1">Turning enterprise complexity into experiences people can actually use.</h2>
+      <p class="reveal d2">Product Design &amp; Strategy Specialist and hands-on designer at <strong>Certinal</strong> — an independent sister company of <strong>Zycus Infotech</strong>. I own end-to-end craft, from research through UI execution, across <strong>enterprise SaaS, digital trust &amp; eSignature, procurement &amp; contract intelligence, publishing automation, and consumer platforms</strong> — as a senior individual contributor and peer to product, engineering, and editorial leadership. I'm accountable for the outcome, not just the artifact.</p>
     </div>
 
     <div class="summary-facts">
-      <div class="sf reveal"><div class="k">300+</div><div class="v">Engineers upskilled in an AI-augmented design methodology across Singapore, India &amp; Australia</div></div>
-      <div class="sf reveal d1"><div class="k">50&times;</div><div class="v">Design-to-prototype velocity goal — my UX team now builds directly in code, not static mockups</div></div>
-      <div class="sf reveal d2"><div class="k">40%</div><div class="v">Design debt cut with a unified design system across the Connected Enterprise portfolio</div></div>
-      <div class="sf reveal d3"><div class="k">5</div><div class="v">Flagship platforms shipped — Digital Twin, HMI Site Manager, ROI Dashboard, Sentient &amp; Connected Buildings</div></div>
+      <div class="sf reveal"><div class="k">$860K</div><div class="v">Revenue impact through compliance-first eSignature UX across healthcare, procurement &amp; consent management</div></div>
+      <div class="sf reveal d1"><div class="k">72%</div><div class="v">Design-to-engineering delivery effort cut with a Claude-powered, AI-native design practice</div></div>
+      <div class="sf reveal d2"><div class="k">46%</div><div class="v">Faster time-to-market for new features, with ~30% better onboarding &amp; activation outcomes</div></div>
+      <div class="sf reveal d3"><div class="k">66</div><div class="v">Production-ready components in @certinal/ui — the enterprise design system I designed &amp; launched</div></div>
     </div>
 
-    <p class="summary-note reveal">The shift behind that speed: my designers now build directly in code with <b>GitHub Copilot</b>, eliminating the Figma handoff. Stakeholders review the real, shipping product &mdash; not an inspiration mockup left for engineering to reinterpret.</p>
+    <p class="summary-note reveal">The shift behind that speed: I codified our design rules into a <b>Claude-powered design system</b> that generates Angular + Tailwind UI from prompts &mdash; collapsing weeks of work into a single day, and freeing the team for UX strategy, research, and innovation instead of the production grind.</p>
 
-    <p class="summary-tags reveal">Partnering with teams at <b>McDonald's</b>, <b>The Home Depot</b>, <b>Amazon</b>, <b>NVIDIA</b>, <b>Vanderbilt University</b> &amp; <b>Climatec</b>.</p>
+    <p class="summary-tags reveal">Partnering with <b>48+ global enterprise clients</b> across healthcare, procurement &amp; digital trust &mdash; and publishers including <b>Elsevier</b>, <b>Oxford University Press</b> &amp; <b>Wiley</b>.</p>
   </div>
 </section>
 
@@ -428,36 +442,36 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow reveal">01 — Strategy · What Sets Me Apart</span>
-      <h2 class="reveal d1">Strategy begins where the brief ends — with the desire a person can't yet put into words: what are they actually carrying?</h2>
+      <h2 class="reveal d1">Strategy begins where the brief ends — turning the hardest constraints, compliance, trust, and scale, into the reason the product works.</h2>
       <p class="differentiator reveal d1">Most senior candidates show the work. Few show the thinking. <span class="em">This is the thinking.</span></p>
-      <p class="reveal d2">The WOW is never made in the moment — it's made <em>in the air</em>, in the practice of seeing that unarticulated desire before anyone can name it. I connect business objectives to that weight; the KPIs follow from closing the gap between what the business needs and what the person needs but cannot yet say.</p>
+      <p class="reveal d2">My edge isn't a tool or a template — it's treating the parts most teams route around as design problems: legal comprehension, enterprise trust, and the AI practice that lets one designer ship at the speed of a team. The business outcomes follow from getting those right.</p>
     </div>
 
     <div class="pillars">
       <div class="pillar reveal">
         <div class="num">01</div>
-        <h3>See what they carry</h3>
-        <p>Before the workshop, before any tool, I observe the person where they actually are and write the weight sentence — the one line that names what they're <em>managing</em>, not just what they're doing. AI can cluster fifty interviews; it never writes that sentence.</p>
-        <div class="tags"><span>Observe</span><span>Weight sentence</span><span>Unarticulated desire</span></div>
+        <h3>Compliance as a design problem</h3>
+        <p>DPDP, GDPR, HIPAA — most teams treat these as a checklist bolted on at the end. I design from them. On Smart Intake Forms I reframed hospital consent as a comprehension and legal-fidelity problem, not data entry: a voice-guided concierge that lowers patient reading burden while mapping every field back to the original PDF for multi-party eSign.</p>
+        <div class="tags"><span>Compliance-first</span><span>Consent &amp; trust</span><span>Legal fidelity</span></div>
       </div>
       <div class="pillar reveal d1">
         <div class="num">02</div>
-        <h3>Hold the vision</h3>
-        <p>The brief is the 100K. The Leverage Brief names the 600K — what becomes possible for the person if the vision holds all the way through. My job is to make it visible before sprint one, and hold it when the room can no longer see it.</p>
-        <div class="tags"><span>Vision</span><span>Leverage</span><span>100K → 600K</span></div>
+        <h3>AI-native, not AI-assisted</h3>
+        <p>I codified our design rules into a Claude-powered system that turns prompts into production Angular + Tailwind UI — collapsing weeks into a day. Extended across Figma Make, Cursor and V0, it cut design-to-engineering effort ~72% and moved the team from producing mockups to setting direction.</p>
+        <div class="tags"><span>AI-first practice</span><span>Design systems</span><span>Prompt-driven UI</span></div>
       </div>
       <div class="pillar reveal d2">
         <div class="num">03</div>
-        <h3>Design the whole arc</h3>
-        <p>Most products are built for the welcome and forget the rest. I design every stage of the arc — through to the person who leaves, returns, and brings someone else — because the experience doesn't end when the screen closes.</p>
-        <div class="tags"><span>Full arc</span><span>Return</span><span>Advocacy</span></div>
+        <h3>Own the whole craft</h3>
+        <p>I'm a senior individual contributor, not a reviewer. Across 6+ enterprise product lines I've held the work end-to-end — user research, information architecture, interaction, and the UI that actually ships — as a peer to product, engineering, and editorial leadership. Accountable for the outcome, not just the artifact.</p>
+        <div class="tags"><span>Research → UI</span><span>Senior IC</span><span>End-to-end</span></div>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat reveal"><div class="big" data-count="600">600</div><div class="lab">Value unlocked beyond the original brief ($K)</div></div>
-      <div class="stat reveal d1"><div class="big" data-count="20">20</div><div class="lab">Cross-functional workshop voices</div></div>
-      <div class="stat reveal d2"><div class="big" data-count="5">5</div><div class="lab">Phases of the experience arc — first touch to advocacy</div></div>
+      <div class="stat reveal"><div class="big" data-count="860">860</div><div class="lab">Revenue impact through compliance-first UX ($K)</div></div>
+      <div class="stat reveal d1"><div class="big" data-count="72">72</div><div class="lab">Design-to-engineering effort cut with AI-native workflows (%)</div></div>
+      <div class="stat reveal d2"><div class="big" data-count="48">48</div><div class="lab">Global enterprise clients on the platforms I've shipped</div></div>
     </div>
   </div>
 </section>
@@ -467,29 +481,29 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow reveal">02 — Design Process</span>
-      <h2 class="reveal d1">Six stages. The first three get the question right. The last three keep us from losing the answer.</h2>
-      <p class="reveal d2">Process is not a sequence of steps. It is a series of decisions made before the user arrives — and a discipline for catching the ones that drift after they do. <strong>AI accelerates every stage now — but it never writes the weight sentence or holds the vision. Observation and judgment stay human.</strong></p>
+      <h2 class="reveal d1">Six stages — from the real question to the UI that ships. The first three get the problem right; the last three make sure it survives contact with production.</h2>
+      <p class="reveal d2">Process isn't ceremony. It's a set of decisions made before the user arrives — and the discipline to keep AI accelerating the craft without ever outsourcing the judgment. <strong>AI drafts, generates, and speeds every stage now — but the research question, the trade-offs, and the taste stay human.</strong></p>
     </div>
 
     <div class="steps">
       <div class="step reveal"><div class="idx">01</div><div>
-        <h3>Sit with the Weight</h3><div class="role">The Edge Exercise — observe, carry, name the moment.</div>
-        <p>I begin where the user begins — not with their job title, but with what they're carrying the moment they open what we made. I go where they actually are, watch, and write one sentence: <strong>what were they carrying while they did it?</strong> Not what they did — what they were managing. That sentence becomes the acceptance criterion for everything that follows.</p></div></div>
+        <h3>Research the real problem</h3><div class="role">Interviews, contextual inquiry, the question under the brief.</div>
+        <p>The brief in hand is rarely the real one. I go where users actually work — interviews, contextual inquiry, heuristic evaluation, funnel analysis — to name the problem underneath the request before a single screen exists. In enterprise, that problem is usually <strong>trust, comprehension, or effort</strong>, not features.</p></div></div>
       <div class="step reveal"><div class="idx">02</div><div>
-        <h3>Ask the Real Question</h3><div class="role">Define the problem underneath the brief.</div>
-        <p>The brief in hand is rarely the real one. I run a <strong>Clarity Sprint</strong> — fifteen focused minutes against three questions: Who is the specific person? What moment are they in? What's the one thing that must be true if everything else fails?</p></div></div>
+        <h3>Map the architecture</h3><div class="role">Information architecture, journeys, and the compliance reality.</div>
+        <p>I map the information architecture and the full journey against the constraints that will make or break it — DPDP, GDPR, HIPAA, audit trails, multi-party workflows. <strong>Getting the structure and the legal reality right here</strong> is what keeps the UI honest later.</p></div></div>
       <div class="step reveal"><div class="idx">03</div><div>
-        <h3>Map the Leverage</h3><div class="role">The Leverage Brief — what the project actually controls.</div>
-        <p>The brief is the 100K — what we were asked to build. The Leverage Brief names the 600K — the larger opportunity the project controls if the vision holds all the way through. <strong>My job is to make that 600K visible before the first sprint begins</strong> — so the team builds toward it, not just at it.</p></div></div>
+        <h3>Prototype at AI speed</h3><div class="role">Figma, Figma Make, Cursor, V0 — idea to interactive, fast.</div>
+        <p>I move to interactive fast, using AI-first workflows — Figma Make, Cursor, V0 — to turn concepts into things people can actually click in hours, not weeks. <strong>Cheap, fast prototypes mean we validate the idea, not the mockup.</strong></p></div></div>
       <div class="step reveal"><div class="idx">04</div><div>
-        <h3>Build the Feeling</h3><div class="role">The Caring Question, then the Collaboration Loop with AI.</div>
-        <p>I start with the Caring Question — <em>what does this feel like if someone actually cares?</em> Then I run the Collaboration Loop with AI: name the gap as a feeling, feed only that back, and go again — until the screen shows what I saw before I opened anything. The test is not <em>does it work</em> — it's <strong>does the person feel more capable holding it.</strong> The room can argue with words; it cannot argue with what it has already felt.</p></div></div>
+        <h3>Validate with users</h3><div class="role">Usability testing, A/B, onboarding &amp; activation metrics.</div>
+        <p>I test with real users and instrument the result — usability testing, A/B, Hotjar, Mixpanel — iterating against onboarding and activation, not opinion. This is how <strong>~30% activation gains and 46% faster time-to-market</strong> get made: drop-offs found and closed before launch.</p></div></div>
       <div class="step reveal"><div class="idx">05</div><div>
-        <h3>Catch the Drift</h3><div class="role">Test, validate, and run the weekly review.</div>
-        <p>Drift arrives as small, reasonable decisions that compound until the product points where nobody chose. Every week I run a <strong>thirty-minute review</strong> against five checks — Edge, Vision, Loop, Arc, Exit — the half hour that prevents eighteen months of drift.</p></div></div>
+        <h3>Systematize</h3><div class="role">Design tokens, components, and the @certinal/ui system.</div>
+        <p>Repeatable UI becomes a system, not a one-off. I designed and launched <strong>@certinal/ui</strong> — 66 production-ready components, tokens, and standards — and codified the rules into a Claude-powered pipeline so the system generates correct Angular + Tailwind UI on demand.</p></div></div>
       <div class="step reveal"><div class="idx">06</div><div>
-        <h3>Own the Exit</h3><div class="role">The Full Arc Walk — is someone standing in the fifth building?</div>
-        <p>The handoff to engineering is where the work gets tested by gravity. I stay through implementation review, design QA, and the first weeks after launch — and I run the Full Arc Walk, checking every building of the journey for the one where nobody is standing, waiting for the person who leaves and might return. <strong>The ship date is a milestone. The return is the metric.</strong></p></div></div>
+        <h3>Ship and hold the bar</h3><div class="role">Design QA, engineering partnership, and the first weeks live.</div>
+        <p>The handoff to engineering is where design meets gravity. I stay through design QA and the first weeks after launch, partnering directly with engineering so what ships matches what was designed — and <strong>the compliance and craft bar holds under real load.</strong></p></div></div>
     </div>
   </div>
 </section>
@@ -549,63 +563,36 @@
   </div>
 </section>
 
-<!-- AUTHOR -->
-<section id="author">
+<!-- RECOGNITION -->
+<section id="recognition">
   <span class="au-orb"></span>
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow reveal">04 — Author</span>
+      <span class="eyebrow reveal">04 — Recognition &amp; Credentials</span>
       <div class="au-intro">
-        <h2 class="reveal d1">Beyond the screen, I write — books about what people carry, and what no machine can feel for them.</h2>
-        <p class="reveal d2">A philosophy of designing for the human on the other side of the work. The life that taught me to see them — a boy from the slums of Delhi, following his father's colors all the way to the horizon. And a forthcoming field guide to the practice behind every WOW.</p>
+        <h2 class="reveal d1">Award-winning work, and the credentials behind the craft.</h2>
+        <p class="reveal d2">A career of shipped design, recognized across industry and enterprise — alongside continued study in applied AI, interaction design, and delivery.</p>
       </div>
     </div>
 
-    <div class="books">
-      <div class="book reveal">
-        <div class="cover">
-          <img loading="lazy" src="assets/theWow-Front-Cover.jpg" alt="The WOW Instinct — book cover" />
-        </div>
-        <div class="book-info">
-          <h3>The WOW Instinct</h3>
-          <div class="tagline">What AI Can't Feel and You Can</div>
-          <p>The part of us that knows something is true before we can explain why. It cannot be manufactured. It cannot be prompted. <span class="em">It can only be earned.</span> Seven parts move from the fear that AI will replace you, through the philosophy that equips you — Vision, Clarity, Delegation — to the tools that let you act on Monday morning.</p>
-          <p><span class="em">"The person who has seen the colors can only make a colorful picture."</span></p>
-          <div class="book-meta"><span>Design &amp; Leadership</span><span>First Edition · 2026</span><span>7 Parts</span></div>
-          <a class="btn ghost" href="https://www.amazon.com/WOW-Instinct-What-Cant-Feel-ebook/dp/B0FH1QK4BN/" target="_blank" rel="noopener">Order on Amazon
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="num">Award</div>
+        <h3>Gold Prize — IMIA</h3>
+        <p>Designed and built <a href="https://myfirstatlas.com" target="_blank" rel="noopener" style="color:var(--accent-2)">My First Atlas</a>, which won the Gold Prize at the International Map Industry Association conference.</p>
+        <div class="tags"><span>Product design</span><span>Data visualization</span></div>
       </div>
-
-      <div class="book reveal d1">
-        <div class="cover">
-          <img loading="lazy" src="assets/BookCover-Final.jpg" alt="Cry But While Smiling — book cover" />
-        </div>
-        <div class="book-info">
-          <h3>Cry But While Smiling</h3>
-          <div class="tagline">Grief and joy, in the same breath</div>
-          <p>Not smiling <span class="em">despite</span> crying — smiling <span class="em">while</span> the crying is still happening. A man past 45, still carrying his father's colors: the slums of Delhi, a chandelier in a Gurudwara at 2am, a ball that jumped when he pressed the spacebar, and the table he always dreamed of setting.</p>
-          <p><span class="em">"Black and white is not the absence of color — it is the absence of light. He was the light, and these pages are what he left behind when he went."</span></p>
-          <div class="book-meta"><span>Memoir</span><span>First Edition · 2026</span><span>Thirteen Weights</span></div>
-          <a class="btn ghost" href="https://www.amazon.com/Cry-But-While-Smiling-sync-ebook/dp/B0GJPL4Z14/" target="_blank" rel="noopener">Order on Amazon
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
+      <div class="pillar reveal d1">
+        <div class="num">Award</div>
+        <h3>Individual Goody Award</h3>
+        <p>Recognized twice at Zycus Infotech for ownership and execution excellence in a complex enterprise environment.</p>
+        <div class="tags"><span>Ownership</span><span>Execution</span></div>
       </div>
-
-      <div class="book reveal d2">
-        <div class="cover">
-          <img loading="lazy" src="assets/in-the-air-cover.svg" alt="In the Air — book cover" />
-        </div>
-        <div class="book-info">
-          <span class="badge-up">Upcoming · 2026</span>
-          <h3>In the Air</h3>
-          <div class="tagline">The Practice Behind Every WOW</div>
-          <p>How to build experiences that answer the desire a person can't yet put into words. <span class="em">The WOW is not made in the moment. It is made in the air</span> — in the practice of seeing what someone is carrying before they can name it. The follow-up to The WOW Instinct: a field guide to Human-AI creative practice, structured as five buildings — See, Listen, Touch, Taste, Smell — each with a named practice, from the Edge Exercise to the Full Arc Walk.</p>
-          <p><span class="em">"Your hands are already in the air. This book teaches them where to go."</span></p>
-          <div class="book-meta"><span>Unarticulated Desire</span><span>Human-AI Practice</span><span>5 Buildings</span></div>
-          <a class="btn ghost" href="mailto:garrykapoor@gmail.com?subject=In%20the%20Air%20—%20Notify%20me">Notify Me on Release
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
+      <div class="pillar reveal d2">
+        <div class="num">Certified</div>
+        <h3>Continued study</h3>
+        <p>Advanced Executive Program in Applied Generative AI — <b>IIT Madras</b>. UX Certification — <b>Interaction Design Foundation</b>. PMP Certificate Course. IELTS — Band&nbsp;7.</p>
+        <div class="tags"><span>Applied GenAI</span><span>UX</span><span>PMP</span></div>
       </div>
     </div>
   </div>
@@ -616,29 +603,29 @@
   <div class="hero-bg"><div class="orb a" style="opacity:.4;top:auto;bottom:-160px;right:30%"></div></div>
   <div class="wrap">
     <p class="eyebrow reveal" style="justify-content:center">In today's world</p>
-    <p class="quote reveal d1">The differentiator is no longer the features on the surface. <span class="em">It's the unspoken weight you lift from the person behind it.</span></p>
+    <p class="quote reveal d1">The differentiator is no longer the features on the surface — <span class="em">it's the trust, clarity, and effort you design into everything beneath them.</span></p>
     <div class="reveal d2" style="margin-top:38px">
-      <a class="btn primary" href="mailto:garrykapoor@gmail.com">Start a Conversation
+      <a class="btn primary" href="mailto:susharanb@gmail.com">Start a Conversation
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <p class="small reveal d3">Senior UX Leader &amp; Strategist</p>
+    <p class="small reveal d3">Product Design &amp; Strategy Specialist · Bengaluru, India</p>
   </div>
 </section>
 
 <footer>
-  <a class="brand" href="index.html#top"><span class="dot"></span> Garry Kapoor</a>
+  <a class="brand" href="index.html#top"><span class="dot"></span> Susharan Banerjee</a>
   <div class="foot-links">
-    <a href="https://www.linkedin.com/in/garrykapoor/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+    <a href="https://www.linkedin.com/in/susharan" target="_blank" rel="noopener" aria-label="LinkedIn profile">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
       LinkedIn</a>
-    <a href="https://www.garrykapoor.com/assets/GarryKapoor_Resume.pdf" target="_blank" rel="noopener">
+    <a href="assets/Susharan-Banerjee-Resume-Specialist.docx" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
       Résumé</a>
-    <a href="mailto:garrykapoor@gmail.com">
+    <a href="mailto:susharanb@gmail.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
       Email</a>
   </div>
-  <span class="muted">© 2026 Garry Kapoor</span>
+  <span class="muted">© 2026 Susharan Banerjee · Bengaluru, India</span>
 </footer>
 
 <script>
