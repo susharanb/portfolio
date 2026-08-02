@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Certinal Rights Portal — Susharan Banerjee</title>
+<meta name="description" content="The Rights Portal — Certinal's patient-facing app to view consents and exercise data-principal rights, synced to the admin platform in real time. A UX case study by Susharan Banerjee." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <a class="brand" href="../index.html#top"><span class="dot"></span> Susharan Banerjee</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#strategy">01 Strategy</a>
+    <a href="../index.html#process">02 Process</a>
+    <a href="../index.html#projects" class="active">03 Projects</a>
+    <a href="../index.html#recognition">04 Recognition</a>
+    <a href="../index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <span class="orb a" data-par="0.2"></span>
+  <span class="orb b" data-par="0.14"></span>
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <a class="back-link" href="certinal-unified-platform.html">← Certinal Platform Overview</a>
+    <div class="kicker reveal">Certinal · Rights Portal</div>
+    <h1 class="reveal d1">Transparency isn't a feature — it's the product.</h1>
+    <p class="lede reveal d2">A separate, patient-facing app where data principals view their consent status, exercise their rights, and track a request's progress — <b>without calling the hospital or filing paperwork.</b> When a regulator asks “how do people exercise their rights?”, this is the answer.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="mod-nav reveal">
+    <a class="hub" href="certinal-unified-platform.html">Platform</a>
+    <a href="certinal-consentmap.html">ConsentMap</a>
+    <a href="certinal-consentflow.html">ConsentFlow</a>
+    <a href="certinal-consentrights.html">ConsentRights</a>
+    <a href="certinal-consentgovern.html">ConsentGovern</a>
+    <a href="certinal-rights-portal.html" class="active">Rights Portal</a>
+  </div>
+
+  <div class="meta reveal">
+    <div class="cell"><div class="who">Rights Portal</div><div class="role">Product 5 of 5 · Certinal CMP</div></div>
+    <div class="cell"><div class="who">Data-principal self-service</div><div class="role">What it is</div></div>
+    <div class="cell"><div class="who">Patients / data principals</div><div class="role">Primary user</div></div>
+    <div class="cell"><div class="who">Senior UX Manager</div><div class="role">My Role</div></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">Why it matters</div>
+    <h2>How else does a person actually exercise a right?</h2>
+    <p>Email and phone don't track an SLA and don't leave an audit trail. The Rights Portal is the only scalable answer — and it's the part of the service people judge an organisation's transparency by. It has to feel trustworthy to someone who isn't technical and may be anxious about their data.</p>
+    <div class="pull">This is the part of your service users judge your transparency by. <span class="em">So it has to be effortless.</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">Capabilities</div>
+    <h2>See your consents. Exercise your rights. Track the outcome.</h2>
+    <div class="findings">
+      <div class="finding"><h4>Passwordless login</h4><p>OTP by phone or email, or embedded in the organisation's own portal — nothing to remember, sessions that persist.</p></div>
+      <div class="finding"><h4>Consent viewer</h4><p>Three sections — medical (read-only), data-processing (per-purpose toggle), and cookies (per-category toggle).</p></div>
+      <div class="finding"><h4>Rights request wizard</h4><p>A three-step flow: choose the right, provide details, review and submit — no forms, no jargon.</p></div>
+      <div class="finding"><h4>Request tracking</h4><p>A live status timeline and an SLA countdown per request, with the organisation's response when complete.</p></div>
+      <div class="finding"><h4>DPO contact, always</h4><p>The accountable contact is surfaced on every request, so a person is never left without a route.</p></div>
+      <div class="finding"><h4>Privacy by design</h4><p>No tracking cookies on the portal itself — session essentials only, and the OTP is verified then discarded.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">Screens</div>
+    <h2>Inside the Rights Portal.</h2>
+    <div class="surfaces">
+      <div class="surface reveal">
+        <div class="shot ph"><span class="ph-note">Screen to confirm</span></div>
+        <div class="cap"><h4>Consent viewer</h4><p>Medical, data-processing, and cookie consents in one place, each with the right level of control. <em>(Awaiting a cleared screenshot.)</em></p></div>
+      </div>
+      <div class="surface reveal d1">
+        <div class="shot ph"><span class="ph-note">Screen to confirm</span></div>
+        <div class="cap"><h4>Rights request &amp; tracking</h4><p>The three-step wizard and the status timeline with its SLA countdown. <em>(Awaiting a cleared screenshot.)</em></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">The Design Decision</div>
+    <h2>Make the invisible connection the whole point.</h2>
+    <p>The portal's power isn't a screen — it's that a person's action lands in the organisation's operations instantly. Toggle off a purpose and a revoke transaction appears live in the admin queue; submit an erasure and it enters the rights workflow with the SLA clock already running; withdraw consent and a fiduciary alert fires to downstream vendors. Designing the portal meant designing that handshake so it feels immediate to the patient and trustworthy to the operator — <b>the same event, seen honestly from both sides.</b></p>
+    <div class="moment reveal">
+      <p class="q">Know it, collect it, fulfil it, prove it — <span class="em">and let people see it, in real time.</span></p>
+    </div>
+  </div>
+
+  <div class="next reveal">
+    <a href="site-manager.html">
+      <div><div class="lab">Next Project</div><div class="ttl">HMI — Site Manager</div></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <a class="brand" href="../index.html#top"><span class="dot"></span> Susharan Banerjee</a>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/susharan" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn</a>
+    <a href="../assets/Susharan-Banerjee-Resume-Management-UX.docx" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      Résumé</a>
+    <a href="mailto:susharanb@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Email</a>
+  </div>
+  <span class="muted">© 2026 Susharan Banerjee</span>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

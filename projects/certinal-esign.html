@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Certinal eSign — Enterprise Digital Signing Platform — Susharan Banerjee</title>
+<meta name="description" content="Certinal eSign — a compliance-first digital signing platform designed from first principles: multi-role workflows, layered authentication, cross-device signing, and an immutable audit trail. A UX case study by Susharan Banerjee." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <a class="brand" href="../index.html#top"><span class="dot"></span> Susharan Banerjee</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#strategy">01 Strategy</a>
+    <a href="../index.html#process">02 Process</a>
+    <a href="../index.html#projects" class="active">03 Projects</a>
+    <a href="../index.html#recognition">04 Recognition</a>
+    <a href="../index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <span class="orb a" data-par="0.2"></span>
+  <span class="orb b" data-par="0.14"></span>
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <a class="back-link" href="../index.html#projects">← Back to Projects</a>
+    <div class="kicker reveal">Certinal · Digital Signing Platform</div>
+    <h1 class="reveal d1">The contract is ready. The approver is in Singapore. The counterparty's legal team is in Frankfurt. The deadline was yesterday.</h1>
+    <p class="lede reveal d2">Certinal eSign is the infrastructure beneath that moment — a signing platform built from first principles, not assembled from generic components. <b>Multi-role workflows. Layered authentication. An audit trail that holds up in court.</b> And an experience simple enough for the external counterparty who has never heard of your platform.</p>
+    <div class="hero-shot reveal d3">
+      <img loading="eager" src="../assets/certinal-esign-hero.png" alt="Certinal eSign — digital signing platform across laptop and mobile devices" />
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="meta reveal">
+    <div class="cell"><div class="who">Susharan Banerjee</div><div class="role">UX Strategy · Interaction Design · Systems Design</div></div>
+    <div class="cell"><div class="who">Senior UX Manager</div><div class="role">My Role</div></div>
+    <div class="cell"><div class="who">Certinal (a Zycus company)</div><div class="role">Digital Trust · eSignature</div></div>
+    <div class="cell"><div class="who">Enterprise SaaS · Multi-tenant</div><div class="role">Context</div></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">01 — The People</div>
+    <h2>Before it was a platform, it was people blocked at the last ten feet of a deal.</h2>
+    <p>Enterprise contracts fail in the last mile — not in negotiation, but in the signing. I started with the people who own that moment and lose sleep when it breaks.</p>
+    <div class="findings">
+      <div class="finding"><h4>The Initiator — Legal Ops</h4><p>Preparing a multi-party contract for three internal approvers and two external counterparties. She needs to route it in the right order, ensure each person signs only what they're authorised to sign, and have proof of every action when the auditors arrive.</p></div>
+      <div class="finding"><h4>The External Signer — Vendor Legal</h4><p>Has never used this platform. Receives an email, clicks a link, and needs to sign a legally binding document — on a tablet, in 10 minutes, without a support call.</p></div>
+      <div class="finding"><h4>The Compliance Officer</h4><p>Not a signer. A watcher. Needs visibility into every step of the workflow — who was asked, who acted, when, from where — to answer the auditor's question two years from now.</p></div>
+      <div class="finding"><h4>The IT Administrator</h4><p>Responsible for configuring authentication across 40 document types and 12 departments. One security policy per tenant is not enough. One field in a form is too little control.</p></div>
+    </div>
+    <div class="pull">"We know it was signed. <span class="em">We just can't prove who authenticated, when, and from which device — without rebuilding the trail from scratch."</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">02 — The Brief, and What Was Underneath</div>
+    <h2>The brief was an eSignature tool. The real problem was a signing system that could be trusted under scrutiny.</h2>
+    <p>The surface brief: build a digital signing experience for Certinal's enterprise customers. The real question, when I sat with the compliance officers and legal ops teams, was harder: <em>"Can this platform produce a signing record that will hold up to a regulator, a court, and an auditor — without asking the signer to do more work?"</em></p>
+    <p>That question reframed the entire design surface. Signing is not a UI moment. It is a <b>legal commitment event</b> — and every design decision has to be defensible, not just usable. The scope became: one workflow engine, four recipient roles, layered authentication, cross-device parity, and an audit system that captures everything without surfacing anything unnecessary to the person signing.</p>
+    <div class="tags">
+      <span>Enterprise eSignature</span><span>Multi-role workflows</span><span>Compliance-first design</span><span>Authentication UX</span><span>Cross-device</span><span>Audit trail</span>
+    </div>
+    <div class="pull">Signing is not a UI moment. <span class="em">It is a legal commitment event. Every design decision has to be defensible.</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">03 — What I Found</div>
+    <h2>Every eSignature tool treats all signers the same. Enterprise contracts never do.</h2>
+    <p>The core failure of most eSignature platforms in enterprise contexts is a structural assumption: that all recipients are equivalent. In real enterprise workflows, they are not. An internal approver needs to review and countersign. An external vendor signer needs a frictionless one-shot experience. A compliance observer needs read access, not signing rights. A delegated proxy needs authority tracking.</p>
+    <p>The second failure is authentication as an afterthought — a single OTP bolted on. Real enterprise document types carry different risk profiles: an NDA and a multi-million pound supplier agreement cannot share the same authentication model.</p>
+    <div class="findings">
+      <div class="finding"><h4>Role confusion → workflow collapse</h4><p>When all recipients have identical interfaces, the initiator has no way to enforce signing order, prevent unauthorised access to document sections, or distinguish an approver action from a signing action.</p></div>
+      <div class="finding"><h4>Auth as afterthought → audit exposure</h4><p>A single authentication method means the audit trail cannot prove the right person signed. High-value documents need the authentication method recorded alongside the signing event.</p></div>
+      <div class="finding"><h4>Desktop-only → external signer failure</h4><p>External counterparties sign on whatever device is in front of them. A signing experience that requires a desktop breaks the 40% of completions that happen on mobile.</p></div>
+      <div class="finding"><h4>Silent states → abandonment</h4><p>When a document is awaiting a prior signer in a sequential chain, the next signer receives no feedback. Abandonment rates peak not at complexity — but at uncertainty.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">04 — The Signing System</div>
+    <h2>One engine. Four roles. Any authentication profile. Every device.</h2>
+    <p>The platform is built around a state-driven signing engine that adapts to the configuration set by the initiator — not a fixed flow that every signer walks through identically. The engine handles sequential, parallel, and hybrid routing; surfaces only the UI each role is authorised to see; and captures every state transition as an immutable audit event.</p>
+
+    <div class="surfaces">
+      <div class="surface reveal">
+        <div class="shot ph">
+          <span class="ph-note">Workflow Configuration — Signer &amp; Approver setup</span>
+        </div>
+        <div class="cap"><h4>Multi-Role Workflow Engine</h4><p><b>Define roles, not just recipients.</b> Initiators assign Signer, Approver, Observer, or Delegate roles — each with scoped permissions, field visibility, and routing position. Sequential chains enforce order. Parallel groups unlock simultaneously. Hybrid workflows do both.</p></div>
+      </div>
+      <div class="surface reveal d1">
+        <div class="shot ph">
+          <span class="ph-note">Signing Panel — active document with side panel</span>
+        </div>
+        <div class="cap"><h4>Structured Side Panel Architecture</h4><p><b>Document in focus. Actions in context.</b> All signature fields, consent acknowledgments, and authentication steps live in a persistent side panel — preventing cognitive overload while the document remains fully readable. Required fields auto-advance. Remaining actions are always visible.</p></div>
+      </div>
+      <div class="surface reveal">
+        <div class="shot ph">
+          <span class="ph-note">Authentication Layer — OTP + certificate selection</span>
+        </div>
+        <div class="cap"><h4>Layered Authentication</h4><p><b>The right security for the right document — not the same lock on every door.</b> Email access, OTP validation, signing password, and digital certificate integration are configured per document type. The signer encounters only what the compliance profile requires.</p></div>
+      </div>
+      <div class="surface reveal d1">
+        <div class="shot ph">
+          <span class="ph-note">Audit Trail — event log with actor, method, timestamp</span>
+        </div>
+        <div class="cap"><h4>Invisible but Immutable — Audit Capture</h4><p><b>Every action logged. Nothing reconstructed.</b> Timestamp, IP, device, authentication method, consent state — captured in real time without user awareness. When the auditor asks, you export the record. You do not rebuild it.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">05 — The Signing Flow</div>
+    <h2>Five steps. Every actor. Every device. Every time.</h2>
+    <p>The canonical signing journey — from receipt to completion — is the same structural flow whether the signer is internal or external, on desktop or mobile, signing a simple NDA or a multi-party contract with certificate-grade authentication.</p>
+    <div class="findings">
+      <div class="finding"><h4>01 · Receive Request</h4><p>Recipient receives a personalised email with a secure, time-limited document link. No account creation required for external signers.</p></div>
+      <div class="finding"><h4>02 · Open &amp; Authenticate</h4><p>The link resolves the compliance profile for the document. The signer is prompted only for the authentication the document requires — email access, OTP, password, or certificate.</p></div>
+      <div class="finding"><h4>03 · Review Document</h4><p>The document renders in full with all assigned fields highlighted. The side panel shows the complete action list, progress state, and any consent acknowledgments required before signing.</p></div>
+      <div class="finding"><h4>04 · Complete Fields &amp; Sign</h4><p>Required fields auto-navigate in sequence. Signature capture supports type, draw, upload, or digital certificate. The engine validates completion before enabling the final submit.</p></div>
+      <div class="finding"><h4>05 · Confirm &amp; Audit</h4><p>On submission, a confirmation screen summarises what was signed and when. Every action is committed to the immutable audit trail. Sequential workflows trigger the next recipient automatically.</p></div>
+      <div class="finding"><h4>Edge states — handled</h4><p>OTP failure, expired document, declined to sign, proxy delegation, sequential wait state, certificate validation error — each has a defined interaction pattern with no dead ends and no silent failures.</p></div>
+    </div>
+    <div class="pull">Five steps from receipt to record. <span class="em">And every edge case is a designed state, not an empty screen.</span></div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">06 — Cross-Device by Design</div>
+    <h2>The interaction model was defined for all three device contexts simultaneously.</h2>
+    <p>Responsive-first is a given. Cross-device by design means the interaction model — field navigation, panel behaviour, authentication flows, signature capture — was specified for desktop, tablet, and mobile simultaneously, not adapted after the fact. The outcome: signing completion rates that hold across device type.</p>
+    <div class="findings">
+      <div class="finding"><h4>Desktop — Enterprise workflow hub</h4><p>Persistent side panel, full document visibility, multi-field navigation, sequential progress tracker. Optimised for initiator and internal approver workflows where document context matters most.</p></div>
+      <div class="finding"><h4>Tablet / in-person — Touch-first</h4><p>Enlarged tap targets, simplified field progression, and a collapsed panel that expands on demand. Kiosk-ready: designed for the enterprise scenario where a tablet is handed across a conference table.</p></div>
+      <div class="finding"><h4>Mobile — Guided signing</h4><p>Single-field focus mode, progressive disclosure of remaining actions, and biometric authentication where available. The external signer who clicks a link on their phone gets a first-class experience.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">07 — Design Principles</div>
+    <h2>What every screen in the signing platform was held against.</h2>
+    <div class="principles">
+      <div class="principle"><div class="i">01</div><h4>Signing is a legal event, not a UI task</h4><p>Every interaction — field order, consent wording, authentication placement — is designed to produce a defensible record, not just a completed form.</p></div>
+      <div class="principle"><div class="i">02</div><h4>Show only what the role is authorised to act on</h4><p>Initiator, Approver, External Signer, Observer — each sees a scoped interface. Visibility is a compliance control, not a design preference.</p></div>
+      <div class="principle"><div class="i">03</div><h4>Authentication scales with risk — not habit</h4><p>Each document type carries a compliance profile. The signer encounters the security the document requires. Nothing more, nothing less.</p></div>
+      <div class="principle"><div class="i">04</div><h4>Uncertainty drives abandonment — not complexity</h4><p>Every state — waiting for a prior signer, expired document, declined flow — has a designed response. Silent states are not allowed.</p></div>
+      <div class="principle"><div class="i">05</div><h4>Audit is built in, not bolted on</h4><p>The platform captures every action in real time. The audit trail is a structural property of the engine, not a logging layer added for compliance.</p></div>
+      <div class="principle"><div class="i">06</div><h4>The external signer is the hardest user</h4><p>They have no prior context, no account, and one chance to complete. Their experience sets the floor for every design decision.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">08 — Platform Impact</div>
+    <h2>What got measurably better.</h2>
+    <div class="findings">
+      <div class="finding"><h4>30% activation completion improvement</h4><p>The structured signing flow with auto-advancing fields and persistent progress state reduced form abandonment across both internal and external signer cohorts.</p></div>
+      <div class="finding"><h4>85% configuration error reduction</h4><p>Role-based workflow validation prevents misconfigured signing orders and invalid field assignments before the document is sent — errors that previously surfaced at signing time.</p></div>
+      <div class="finding"><h4>Audit export in seconds, not days</h4><p>Every compliance inquiry that previously required manual reconstruction across email threads and system logs now resolves with a single export from the immutable trail.</p></div>
+      <div class="finding"><h4>Multi-region, multi-framework readiness</h4><p>Authentication profiles, consent language, and audit capture adapt to regulatory context — enabling enterprise deployment across jurisdictions without platform re-implementation.</p></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <div class="num">09 — The Learning</div>
+    <h2>Designing for trust is designing against the moment it might be questioned.</h2>
+    <p>The decisive insight was that the primary user of this platform is not the person signing — it is the auditor, the regulator, or the counterparty's lawyer arriving two years later asking: "Prove this was signed by the right person, with the right authority, under the right terms." Designing for that question first changes every decision downstream: what gets recorded, what gets shown, what gets surfaced when something goes wrong.</p>
+    <p>The second lesson: the hardest user in a multi-stakeholder system is the one with the least context. The external signer defines the floor. Every decision about friction, authentication complexity, and signing guidance was made from their perspective — and the internal users benefited from the discipline that imposed.</p>
+    <div class="pull">The signing experience is not designed for the person completing it. <span class="em">It is designed for the person who will question it.</span></div>
+  </div>
+
+  <div class="moment reveal">
+    <p class="q">From receipt to record — <span class="em">legally defensible, at every step, on every device.</span></p>
+  </div>
+
+  <div class="next reveal">
+    <a href="certinal-unified-platform.html">
+      <div><div class="lab">Related project</div><div class="ttl">Certinal — Unified Digital Trust Platform →</div></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <a class="brand" href="../index.html#top"><span class="dot"></span> Susharan Banerjee</a>
+  <div class="foot-links">
+    <a href="https://www.linkedin.com/in/susharan" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn</a>
+    <a href="../assets/Susharan-Banerjee-Resume-Management-UX.docx" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+      Résumé</a>
+    <a href="mailto:susharanb@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      Email</a>
+  </div>
+  <span class="muted">© 2026 Susharan Banerjee</span>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
